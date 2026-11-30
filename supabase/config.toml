@@ -1,0 +1,44 @@
+project_id = "trendkit-menu-qr"
+
+[api]
+enabled = true
+port = 55321
+schemas = ["public"]
+
+[db]
+port = 55322
+shadow_port = 55320
+major_version = 17
+
+[studio]
+enabled = false
+
+[local_smtp]
+enabled = true
+port = 55324
+
+[storage]
+enabled = false
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:8794"
+enable_signup = true
+
+[auth.email]
+enabled = true
+enable_confirmations = true
+
+[auth.email.template.confirmation]
+subject = "메뉴판 작업실 로그인 코드"
+content_path = "./supabase/templates/login-code.html"
+
+[auth.email.template.magic_link]
+subject = "메뉴판 작업실 로그인 코드"
+content_path = "./supabase/templates/login-code.html"
+
+[edge_runtime]
+enabled = false
+
+[analytics]
+enabled = false

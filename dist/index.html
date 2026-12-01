@@ -19,8 +19,8 @@
 .guest-hero h1{margin:0;font-size:clamp(21px,5vw,27px);letter-spacing:-.04em;line-height:1.25;font-weight:735;color:var(--shop-accent)}
 .guest-hero p{white-space:pre-line;margin:7px 0 0;color:var(--soft);font-size:14px;line-height:1.55}
 .guest-table{display:inline-block;margin-top:8px;padding:2px 8px;border:1px solid #ded8cf;border-radius:5px;color:var(--shop-accent);font-size:12px}
-.guest-categories{position:sticky;top:0;z-index:1;display:flex;gap:7px;overflow-x:auto;padding:10px clamp(17px,5vw,25px);border-bottom:1px solid var(--line);background:var(--paper);scrollbar-width:thin}
-.guest-categories button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:7px 12px;border:1px solid #e1dcd4;border-radius:8px;color:var(--shop-accent);background:#fffdfa;font:inherit;font-size:13px;font-weight:640;cursor:pointer}
+.guest-categories{display:flex;flex-wrap:wrap;gap:7px;padding:10px clamp(17px,5vw,25px);border-bottom:1px solid var(--line);background:var(--paper)}
+.guest-categories button{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-width:0;min-height:38px;padding:7px 12px;border:1px solid #e1dcd4;border-radius:8px;color:var(--shop-accent);background:#fffdfa;font:inherit;font-size:13px;font-weight:640;overflow-wrap:anywhere;text-align:left;cursor:pointer}
 .guest-categories button[aria-selected="true"]{background:var(--shop-accent);border-color:var(--shop-accent);color:#fff}
 .guest-categories button:focus-visible{outline:2px solid var(--shop-accent);outline-offset:2px}
 .guest-categories button:hover{border-color:var(--shop-accent)}
@@ -100,7 +100,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .preview{grid-area:preview;overflow:hidden;box-shadow:0 2px 5px #20203608}
 .preview-head{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:12px 16px}
 .preview-head .button{font-size:13px}
-#preview-content{max-block-size:min(34rem,70vh);margin:0 12px 12px;border:1px solid #e9e5df;border-radius:8px;overflow:auto;scrollbar-gutter:stable}
+#preview-content{margin:0 12px 12px;border:1px solid #e9e5df;border-radius:8px;overflow:clip}
 .preview-warning{margin:0 12px 9px;padding:8px 10px;border-radius:7px;background:#faefeb;color:#873b30;font-size:13px}
 h2,h3{margin:0;letter-spacing:-.035em}
 h2{font-size:16px;font-weight:720}
@@ -336,7 +336,7 @@ body:has(dialog[open]){overflow:hidden}
               <div class="field">
                 <label for="item-price">가격</label>
                 <span class="price-control">
-                  <input id="item-price" inputmode="numeric" maxlength="13" placeholder="예. 12500" aria-describedby="price-unit item-issue">
+                  <input id="item-price" inputmode="numeric" maxlength="13" placeholder="예. 12,500" aria-describedby="price-unit item-issue">
                   <span class="price-unit" id="price-unit">원</span>
                 </span>
                 <p class="issue" id="item-issue" hidden></p>
@@ -3828,11 +3828,6 @@ var qrcode = function() {
         panel.hidden = panel.id !== tab.getAttribute("aria-controls");
       }
       if (focus) tab.focus({ preventScroll: true });
-      const list = tab.parentElement;
-      const start = tab.offsetLeft;
-      const end = start + tab.offsetWidth;
-      if (start < list.scrollLeft) list.scrollLeft = start;
-      else if (end > list.scrollLeft + list.clientWidth) list.scrollLeft = end - list.clientWidth;
     }
 
     root.addEventListener("click", (event) => {
@@ -3979,6 +3974,28 @@ var qrcode = function() {
     "item-description": "description"
   };
 
+  function formatPrice(value) {
+    const digits = value.trim().replaceAll(",", "");
+    if (!/^\d{1,9}$/.test(digits)) return value;
+    return money.format(Number(digits));
+  }
+
+  function formatPriceField() {
+    const input = $("item-price");
+    const original = input.value;
+    const formatted = formatPrice(original);
+    if (formatted === original) return;
+    const digitPosition = original.slice(0, input.selectionStart).replace(/[^0-9]/g, "").length;
+    input.value = formatted;
+    let position = 0;
+    let digits = 0;
+    while (position < formatted.length && digits < digitPosition) {
+      if (formatted[position] !== ",") digits++;
+      position++;
+    }
+    input.setSelectionRange(position, position);
+  }
+
   function showPhoto(item) {
     const hasPhoto = Boolean(item?.photo);
     $("photo-thumb").hidden = !hasPhoto;
@@ -3995,6 +4012,7 @@ var qrcode = function() {
     $("item-photo").value = "";
     showIssue("photo-status", "");
     for (const [id, key] of Object.entries(itemFields)) $(id).value = item?.[key] ?? "";
+    $("item-price").value = formatPrice($("item-price").value);
     $("item-sold").checked = Boolean(item?.sold);
     showPhoto(item);
     if (!item) {
@@ -4180,11 +4198,29 @@ var qrcode = function() {
     $(id).addEventListener("input", (event) => {
       const item = selectedItem();
       if (!item) return;
+      if (id === "item-price") {
+        if (event.isComposing) return;
+        formatPriceField();
+      }
       item[key] = event.currentTarget.value;
       renderValidation(item);
       update();
     });
   }
+  $("item-price").addEventListener("compositionend", (event) => {
+    event.currentTarget.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  $("item-price").addEventListener("beforeinput", (event) => {
+    const input = event.currentTarget;
+    const position = input.selectionStart;
+    if (position !== input.selectionEnd) return;
+    if (event.inputType === "deleteContentBackward" && input.value[position - 1] === ",") {
+      input.setSelectionRange(position - 2, position);
+    }
+    if (event.inputType === "deleteContentForward" && input.value[position] === ",") {
+      input.setSelectionRange(position, position + 2);
+    }
+  });
   $("item-sold").addEventListener("change", (event) => {
     selectedItem().sold = event.currentTarget.checked;
     update();

@@ -12,8 +12,8 @@
 .guest-hero h1{margin:0;font-size:clamp(21px,5vw,27px);letter-spacing:-.04em;line-height:1.25;font-weight:735;color:var(--shop-accent)}
 .guest-hero p{white-space:pre-line;margin:7px 0 0;color:var(--soft);font-size:14px;line-height:1.55}
 .guest-table{display:inline-block;margin-top:8px;padding:2px 8px;border:1px solid #ded8cf;border-radius:5px;color:var(--shop-accent);font-size:12px}
-.guest-categories{position:sticky;top:0;z-index:1;display:flex;gap:7px;overflow-x:auto;padding:10px clamp(17px,5vw,25px);border-bottom:1px solid var(--line);background:var(--paper);scrollbar-width:thin}
-.guest-categories button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:7px 12px;border:1px solid #e1dcd4;border-radius:8px;color:var(--shop-accent);background:#fffdfa;font:inherit;font-size:13px;font-weight:640;cursor:pointer}
+.guest-categories{display:flex;flex-wrap:wrap;gap:7px;padding:10px clamp(17px,5vw,25px);border-bottom:1px solid var(--line);background:var(--paper)}
+.guest-categories button{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-width:0;min-height:38px;padding:7px 12px;border:1px solid #e1dcd4;border-radius:8px;color:var(--shop-accent);background:#fffdfa;font:inherit;font-size:13px;font-weight:640;overflow-wrap:anywhere;text-align:left;cursor:pointer}
 .guest-categories button[aria-selected="true"]{background:var(--shop-accent);border-color:var(--shop-accent);color:#fff}
 .guest-categories button:focus-visible{outline:2px solid var(--shop-accent);outline-offset:2px}
 .guest-categories button:hover{border-color:var(--shop-accent)}
@@ -51,11 +51,6 @@
       panel.hidden = panel.id !== tab.getAttribute("aria-controls");
     }
     if (focus) tab.focus({ preventScroll: true });
-    const list = tab.parentElement;
-    const start = tab.offsetLeft;
-    const end = start + tab.offsetWidth;
-    if (start < list.scrollLeft) list.scrollLeft = start;
-    else if (end > list.scrollLeft + list.clientWidth) list.scrollLeft = end - list.clientWidth;
   }
 
   root.addEventListener("click", (event) => {

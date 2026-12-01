@@ -23,7 +23,7 @@ cp .env.example .env.local
 
 ## Vercel에 올리기
 
-1. 이 서비스용 Supabase 프로젝트를 만든다. SQL 마이그레이션을 적용한 뒤 Email 로그인과 신규 가입을 켠다. 가입 확인과 매직 링크 이메일 템플릿의 본문에 [로그인 코드 템플릿](supabase/templates/login-code.html)을 적용한다. 실제 업주에게 메일을 보내려면 Custom SMTP도 연결한다.
+1. 이 서비스용 Supabase 프로젝트를 만든다. SQL 마이그레이션을 적용한 뒤 Email 로그인과 신규 가입을 켠다. Custom SMTP를 먼저 연결하고, 가입 확인과 매직 링크 이메일의 본문을 [로그인 코드 템플릿](supabase/templates/login-code.html)으로 바꾼다. 운영 프로젝트의 템플릿은 Supabase 대시보드의 Authentication → Emails에서 저장한다.
 2. Vercel에서 `menu-qr` 프로젝트를 만들거나 연결하고 Supabase 프로젝트 URL과 Publishable 키를 Production 환경 변수에 넣는다. Secret 또는 Service Role 키는 사용하지 않는다.
 3. Vercel에 `menu.trendkit.app`을 추가하고 Vercel이 해당 프로젝트에 표시하는 DNS 레코드를 적용한다. 웹사이트 주소는 한 번 설정하고, 매장별 경로는 작업실이 발급한다.
 

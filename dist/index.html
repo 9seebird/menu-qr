@@ -6,24 +6,24 @@
 <meta name="description" content="가게 메뉴를 입력해 손님 화면을 미리 보고, HTML 메뉴판과 테이블 QR을 만드는 작업실">
 <title>메뉴판 작업실</title>
 <style id="guest-styles">
-.guest-menu{--paper:#fffdfa;--ink:#171819;--shop-accent:#171819;--line:#e9e5df;--soft:#605a55;max-width:660px;margin:0 auto;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color-scheme:light;overflow-wrap:anywhere}
+.guest-menu{--paper:#fffdfa;--ink:#1d1d20;--shop-accent:#25252b;--line:#ebe7e0;--soft:#605a55;max-width:660px;margin:0 auto;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color-scheme:light;overflow-wrap:anywhere}
 .guest-menu[data-accent="blue"]{--shop-accent:#263858}
 .guest-menu[data-accent="wine"]{--shop-accent:#642a43}
 .guest-menu[data-accent="coffee"]{--shop-accent:#483329}
 .guest-menu *{box-sizing:border-box}
-.guest-hero{padding:clamp(23px,6vw,38px);background:var(--shop-accent);color:#fffdfa}
+.guest-hero{padding:16px clamp(17px,5vw,25px) 16px;border-top:3px solid var(--shop-accent);border-bottom:1px solid var(--line)}
 .guest-identity{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.guest-logo{flex:none;width:58px;height:58px;padding:4px;border-radius:9px;object-fit:contain;background:#fffdfa}
-.guest-shop{display:block;margin:0 0 10px;color:#ffad92;font-size:12px;font-weight:720;letter-spacing:.04em}
-.guest-hero h1{margin:0;font-size:clamp(34px,8vw,48px);letter-spacing:-.055em;line-height:1.15;font-weight:780}
-.guest-hero p{white-space:pre-line;margin:12px 0 0;color:#ece6e1;font-size:14px;line-height:1.65}
-.guest-table{display:inline-block;margin-top:14px;padding:3px 9px;border:1px solid #827a73;border-radius:5px;color:#fffdfa;font-size:13px}
-.guest-categories{display:flex;flex-wrap:wrap;gap:7px;padding:14px clamp(17px,5vw,30px);border-bottom:1px solid var(--line)}
-.guest-categories a{padding:6px 11px;border:1px solid #dfd9d3;border-radius:20px;color:var(--shop-accent);background:#fffdfa;font-size:13px;font-weight:700;text-decoration:none}
+.guest-logo{flex:none;width:46px;height:46px;padding:3px;border-radius:7px;object-fit:contain;background:#fff}
+.guest-shop{display:block;margin:0 0 4px;color:var(--soft);font-size:12px;font-weight:650}
+.guest-hero h1{margin:0;font-size:clamp(21px,5vw,27px);letter-spacing:-.04em;line-height:1.25;font-weight:735;color:var(--shop-accent)}
+.guest-hero p{white-space:pre-line;margin:7px 0 0;color:var(--soft);font-size:14px;line-height:1.55}
+.guest-table{display:inline-block;margin-top:8px;padding:2px 8px;border:1px solid #ded8cf;border-radius:5px;color:var(--shop-accent);font-size:12px}
+.guest-categories{display:flex;flex-wrap:wrap;gap:6px;padding:10px clamp(17px,5vw,25px);border-bottom:1px solid var(--line)}
+.guest-categories a{padding:4px 9px;border:1px solid #e1dcd4;border-radius:7px;color:var(--shop-accent);background:#fffdfa;font-size:13px;font-weight:640;text-decoration:none}
 .guest-categories a:focus-visible,.guest-categories a:hover{background:#f4efea}
-.guest-items{padding:2px clamp(17px,5vw,30px) 22px}
-.guest-section{margin-top:23px;scroll-margin-top:12px}
-.guest-section h2{margin:0 0 3px;color:var(--shop-accent);font-size:18px;letter-spacing:-.04em}
+.guest-items{padding:1px clamp(17px,5vw,25px) 17px}
+.guest-section{margin-top:17px;scroll-margin-top:12px}
+.guest-section h2{margin:0 0 3px;color:var(--shop-accent);font-size:16px;letter-spacing:-.03em}
 .guest-items ul{padding:0;margin:0;list-style:none}
 .guest-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .guest-item-photo{width:63px;height:63px;border-radius:9px;object-fit:cover}
@@ -44,39 +44,60 @@
 .guest-menu[data-layout="photo"] .guest-item--with-photo .guest-price{align-self:end;color:var(--shop-accent)}
 </style>
 <style>
-:root{color-scheme:light;--bg:#f4f5f8;--panel:#fff;--ink:#181923;--sub:#555969;--pine:#3229d9;--line:#e4e5ee;--soft:#f0efff;--radius:16px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+:root{color-scheme:light;--bg:#f5f6f8;--panel:#fff;--ink:#191b23;--sub:#565b6a;--pine:#393192;--line:#e2e4eb;--soft:#f1effb;--radius:12px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #6660ec;outline-offset:2px}
 [hidden]{display:none!important}
-.shell{max-width:1194px;margin:0 auto;padding:0 30px 48px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:66px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:790;letter-spacing:-.025em}
-.brand-mark{display:grid;gap:4px;place-content:center;width:31px;height:31px;border-radius:8px;background:#171821}
+.shell{max-width:1160px;margin:0 auto;padding:0 28px 48px}
+.top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:60px;border-bottom:1px solid var(--line);background:var(--bg)}
+.brand{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:740;letter-spacing:-.02em;white-space:nowrap}
+.brand-mark{display:grid;gap:3px;place-content:center;width:28px;height:28px;border-radius:7px;background:#20212a}
 .brand-mark span{width:13px;height:2px;border-radius:2px;background:#fff}
 .brand-mark span:last-child{width:8px}
 .save-status{margin:0;color:var(--sub);font-size:13px;text-align:right}
 .save-status[data-error="true"]{color:#8e3f31}
-.intro{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;padding:29px 0 23px}
-.intro h1{margin:0;color:var(--ink);font-size:clamp(31px,4.7vw,51px);line-height:1.2;letter-spacing:-.06em}
-.intro p{margin:8px 0 0;color:var(--sub)}
-.online-panel{margin:0 0 18px;padding:17px 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.account-bar{display:flex;align-items:center;gap:10px;min-width:0}
+.account-profile{display:flex;align-items:center;gap:8px;min-width:0;padding-left:10px;border-left:1px solid var(--line)}
+.account-email{max-width:250px;overflow:hidden;color:var(--sub);font-size:13px;text-overflow:ellipsis;white-space:nowrap}
+#sign-out{min-height:36px;white-space:nowrap}
+.intro{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:23px 0 16px}
+.intro h1{margin:0;color:var(--ink);font-size:clamp(21px,3.2vw,27px);line-height:1.25;letter-spacing:-.04em;font-weight:745}
+.intro p{margin:4px 0 0;color:var(--sub);font-size:13px}
+.auth-panel{width:min(100%,420px);margin:clamp(32px,9vh,96px) auto 0;padding:clamp(21px,5vw,32px);border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 12px 36px #1f24380b}
+.auth-form{display:grid;gap:14px}
+.auth-heading h1{margin:0;letter-spacing:-.045em;font-size:25px;line-height:1.25;font-weight:735}
+.auth-heading p{margin:6px 0 2px;color:var(--sub);font-size:14px;overflow-wrap:anywhere}
+.auth-heading #code-destination{display:block;margin:5px 0 0;color:var(--ink);font-weight:650}
+.auth-form .field input{min-height:46px;font-size:16px}
+.auth-form .button.primary{min-height:44px}
+.auth-form #account-code{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:21px;letter-spacing:.24em;text-align:center}
+.auth-links{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.auth-links .button{background:transparent;border-color:transparent;padding-inline:4px;color:var(--pine);font-size:13px}
+.auth-links .button:hover{background:var(--soft)}
+#auth-status{margin-top:10px}
+#auth-status:empty{margin:0}
+.online-panel{margin:0 0 14px;padding:14px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
 .online-row{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin-top:9px}
 .online-row .field{flex:1 1 145px}
 .online-panel select{width:100%;min-height:39px;border:1px solid #dedfeb;border-radius:8px;padding:6px 9px;background:white;color:var(--ink)}
+.slug-control{display:flex;align-items:stretch;min-width:0;border:1px solid #dedfeb;border-radius:8px;background:white}
+.slug-control .slug-prefix{display:flex;align-items:center;flex:none;padding:0 8px;border-right:1px solid var(--line);background:#f7f8fa;color:var(--sub);font-weight:500;font-size:12px;border-radius:7px 0 0 7px}
+.slug-control input:not([type="checkbox"]){flex:1;border:0;border-radius:0 7px 7px 0}
 .publish-link{margin-top:10px;overflow-wrap:anywhere}
 .publish-link a{color:var(--pine);font-size:14px}
 .online-error{color:#8e3f31}
 .online-mode .export-controls{grid-template-columns:minmax(0,1fr)}
-.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(302px,.67fr);grid-template-areas:"editor preview";gap:20px;align-items:start}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.65fr);grid-template-areas:"editor preview";gap:14px;align-items:start}
 .editor,.preview,.export-panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);min-width:0}
-.editor{grid-area:editor;padding:23px;box-shadow:0 2px 5px #20203608}
+.editor{grid-area:editor;padding:18px;box-shadow:0 2px 5px #20203608}
 .preview{grid-area:preview;overflow:hidden;box-shadow:0 2px 5px #20203608}
-.preview-head{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:16px 18px}.preview-head span::before{content:'';display:inline-block;width:6px;height:6px;margin-right:6px;vertical-align:2px;border-radius:50%;background:#4942ed}#preview-content{margin:0 10px 10px;border:1px solid #e9e5df;border-radius:12px;overflow:hidden}
+.preview-head{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:14px 16px}
+#preview-content{margin:0 12px 12px;border:1px solid #e9e5df;border-radius:8px;overflow:hidden}
 h2,h3{margin:0;letter-spacing:-.035em}
-h2{font-size:19px}
+h2{font-size:16px;font-weight:720}
 h3{font-size:16px}
 .preview-head span{color:var(--sub);font-size:13px}
 .design-controls{display:grid;gap:10px;padding:0 16px 13px}
@@ -86,7 +107,7 @@ h3{font-size:16px}
 .design-choice{position:relative;cursor:pointer}
 .design-choice input{position:absolute;width:1px;height:1px;opacity:0}
 .design-choice span{display:block;border:1px solid var(--line);border-radius:8px;padding:7px 9px;text-align:center;font-size:14px;font-weight:650}
-.design-choice input:checked + span{border-color:#b2aef3;background:#efeeff;color:var(--pine)}
+.design-choice input:checked + span{border-color:#c3bde8;background:var(--soft);color:var(--pine)}
 .design-choice input:focus-visible + span{outline:3px solid #6660ec;outline-offset:2px}
 .design-style{display:flex;align-items:end;gap:9px;flex-wrap:wrap}
 .design-style .field{flex:1;min-width:105px}
@@ -108,14 +129,14 @@ textarea{resize:vertical;min-height:66px}
 .button:hover{background:var(--soft)}#new-menu{color:var(--ink)}
 .button:disabled{cursor:default;opacity:.55}
 .button.primary{background:var(--pine);border-color:var(--pine);color:#fff}
-.button.primary:hover{background:#2720b5}
+.button.primary:hover{background:#2c2676}
 .button.remove{color:#893e30}
 .menu-edit{display:grid;grid-template-columns:minmax(120px,.7fr) minmax(0,1.45fr);gap:13px;margin-top:11px}
 .menu-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;align-content:start}
 .menu-select{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:8px 9px;border:1px solid transparent;border-radius:8px;background:transparent;text-align:left;color:var(--ink);overflow-wrap:anywhere}
 .menu-select strong{font-size:14px}
 .menu-select span{color:var(--sub);font-size:12px}
-.menu-select:hover{background:#f6f6fa}.menu-select[aria-pressed="true"]{background:#efeeff;border-color:#b2aef3;color:var(--pine)}
+.menu-select:hover{background:#f6f6fa}.menu-select[aria-pressed="true"]{background:var(--soft);border-color:#c3bde8;color:var(--pine)}
 .item-form{display:grid;gap:10px;padding:13px;background:#fff;border:1px solid var(--line);border-radius:12px}
 .item-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .item-name{grid-column:1/-1}
@@ -131,7 +152,8 @@ textarea{resize:vertical;min-height:66px}
 .toggle input{width:17px;height:17px;accent-color:var(--pine)}
 .note{margin:6px 0 0;color:var(--sub);font-size:13px}
 .issue{margin:2px 0 0;color:#8e3f31;font-size:13px}
-.empty-editor{margin:0;color:var(--sub)}
+.empty-editor{grid-column:1/-1;margin:0;padding:12px 0;color:var(--sub);font-size:14px}
+.menu-edit:has(#empty-editor:not([hidden])) .menu-list{display:none}
 .export-panel{width:min(760px,calc(100% - 24px));max-height:calc(100% - 24px);padding:22px;color:var(--ink);box-shadow:0 16px 54px #17182126}
 .export-panel::backdrop{background:#18192370}
 .export-panel[open]{overscroll-behavior:contain}
@@ -155,6 +177,7 @@ body:has(.export-panel[open]){overflow:hidden}
 @media(max-width:630px){.export-grid{grid-template-columns:1fr;gap:16px}.export-grid section+section{padding:15px 0 0;border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:840px){.shell{padding-inline:18px}.workspace{gap:14px}.editor,.export-panel{padding:16px}.menu-edit{grid-template-columns:1fr}.menu-list{display:flex;flex-wrap:wrap}.menu-select{display:block;width:auto}.menu-select strong{margin-right:5px}.preview-head{padding:13px 15px}}
 @media(max-width:630px){.shell{padding-inline:13px}.top{min-height:58px}.intro{padding:21px 0 15px}.workspace{grid-template-columns:1fr;grid-template-areas:"editor" "preview"}.store-fields{grid-template-columns:1fr}.button{min-height:42px}input:not([type="checkbox"]),textarea{font-size:16px}}
+@media(max-width:540px){.account-email,#account-bar .save-status{display:none}.online-panel{padding:13px}#sign-out,.auth-form .auth-links .button{min-height:42px}}
 @media print{body{background:white;color:#111;overflow:visible!important}.shell,.preview,.export-panel,.export-panel::backdrop{display:none!important}body[data-qr-print="ready"] .print-sheet{display:grid;justify-items:center;gap:8px;width:75mm;margin:15mm auto;padding:8mm;border:1px solid #aaa;text-align:center;overflow-wrap:anywhere}.print-sheet img{width:50mm;height:50mm}.print-sheet p{margin:0}}
 </style>
 </head>
@@ -162,10 +185,16 @@ body:has(.export-panel[open]){overflow:hidden}
 <div class="shell">
   <header class="top">
     <div class="brand"><span class="brand-mark" aria-hidden="true"><span></span><span></span></span>메뉴판 작업실</div>
-    <p class="save-status" id="save-status" role="status"></p>
+    <div class="account-bar" id="account-bar">
+      <p class="save-status" id="save-status" role="status"></p>
+      <div class="account-profile" id="account-profile" hidden>
+        <span class="account-email" id="signed-in-email"></span>
+        <button type="button" class="button" id="sign-out">로그아웃</button>
+      </div>
+    </div>
   </header>
   <main>
-    <div class="intro">
+    <div class="intro" id="workspace-intro">
       <div>
         <h1>메뉴판 만들기</h1>
         <p>메뉴를 입력하고 손님에게 보여줄 화면을 확인하세요.</p>
@@ -175,23 +204,37 @@ body:has(.export-panel[open]){overflow:hidden}
         <button type="button" class="button primary" id="open-export" aria-haspopup="dialog" aria-controls="export-panel">내보내기</button>
       </div>
     </div>
-    <section class="online-panel" id="online-panel" aria-labelledby="online-title" hidden>
-      <div class="section-head">
-        <h2 id="online-title">매장 메뉴판</h2>
-        <button type="button" class="button" id="sign-out" hidden>로그아웃</button>
-      </div>
-      <form id="email-form" class="online-row" hidden>
-        <label class="field"><span>이메일</span><input type="email" id="account-email" autocomplete="email" required></label>
+    <section class="auth-panel" id="auth-panel" aria-label="매장 계정 로그인" hidden>
+      <form id="email-form" class="auth-form" hidden>
+        <div class="auth-heading">
+          <h1>이메일로 로그인</h1>
+          <p>메뉴판을 관리할 이메일 주소를 입력하세요.</p>
+        </div>
+        <label class="field"><span>이메일</span><input type="email" id="account-email" placeholder="name@example.com" autocomplete="email" required></label>
         <button type="submit" class="button primary">로그인 코드 받기</button>
       </form>
-      <form id="code-form" class="online-row" hidden>
-        <label class="field"><span>이메일 인증 코드</span><input id="account-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" maxlength="8" required></label>
+      <form id="code-form" class="auth-form" hidden>
+        <div class="auth-heading">
+          <h1>인증 코드 입력</h1>
+          <p>아래 이메일로 보낸 코드를 입력하세요.<strong id="code-destination"></strong></p>
+        </div>
+        <label class="field"><span>인증 코드</span><input id="account-code" inputmode="numeric" autocomplete="one-time-code" placeholder="······" pattern="[0-9]{6,8}" maxlength="8" required></label>
         <button type="submit" class="button primary">로그인</button>
-        <button type="button" class="button" id="change-email">이메일 변경</button>
+        <div class="auth-links">
+          <button type="button" class="button" id="change-email">이메일 변경</button>
+          <button type="button" class="button" id="resend-code">코드 다시 받기</button>
+        </div>
       </form>
+      <p class="note" id="auth-status" role="status">작업실에 연결하고 있어요.</p>
+    </section>
+    <section class="online-panel" id="online-panel" aria-labelledby="online-title" hidden>
+      <h2 id="online-title">매장 메뉴판</h2>
       <form id="publish-form" class="online-row" hidden>
         <label class="field"><span>내 매장</span><select id="owned-menus"><option value="">새 메뉴판</option></select></label>
-        <label class="field"><span>메뉴판 주소 이름</span><input id="shop-slug" placeholder="예. dongne" minlength="3" maxlength="40" autocapitalize="off" spellcheck="false" required></label>
+        <label class="field"><span>공개 주소</span><span class="slug-control">
+          <span class="slug-prefix" id="slug-prefix" aria-hidden="true"></span>
+          <input id="shop-slug" placeholder="dongne" minlength="3" maxlength="40" autocapitalize="off" spellcheck="false" required>
+        </span></label>
         <button type="submit" class="button primary" id="publish-menu">메뉴 공개하기</button>
       </form>
       <div id="published-link" class="publish-link" hidden>
@@ -244,7 +287,7 @@ body:has(.export-panel[open]){overflow:hidden}
         </div>
       </section>
       <section class="preview" aria-labelledby="preview-title">
-        <div class="preview-head"><h2 id="preview-title">손님 화면</h2><span>실시간 미리보기</span></div>
+        <div class="preview-head"><h2 id="preview-title">손님 화면</h2><span>미리보기</span></div>
         <div class="design-controls">
           <fieldset>
             <legend>메뉴판 디자인</legend>
@@ -2755,10 +2798,10 @@ var qrcode = function() {
       return '<section class="guest-section" id="menu-group-' + index + '"><h2>' + h(category)
         + '</h2><ul>' + dishes + '</ul></section>';
     }).join("");
-    const logo = design.logo ? '<img class="guest-logo" src="' + h(design.logo) + '" alt="" width="58" height="58">' : "";
+    const logo = design.logo ? '<img class="guest-logo" src="' + h(design.logo) + '" alt="" width="46" height="46">' : "";
     return '<div class="guest-menu" data-layout="' + h(design.layout) + '" data-accent="' + h(design.accent)
       + '"><header class="guest-hero"><div class="guest-identity"><div><span class="guest-shop">메뉴판</span><h1>'
-      + h(menu.name.trim() || "우리 가게") + '</h1></div>' + logo + '</div>'
+      + h(menu.name.trim() || "가게 이름") + '</h1></div>' + logo + '</div>'
       + (menu.note.trim() ? '<p>' + h(menu.note.trim()) + '</p>' : '')
       + '<span class="guest-table" id="guest-table"' + (table ? '>테이블 ' + h(table) : ' hidden>') + '</span></header>'
       + (links ? '<nav class="guest-categories" aria-label="메뉴 분류">' + links + '</nav>' : '')
@@ -3222,14 +3265,15 @@ var qrcode = function() {
   reportSave(loadError ? "이전 입력을 불러오지 못해 예시 메뉴를 열었습니다." : "메뉴 변경 시 이 브라우저에 저장", loadError);
   if (online) {
     document.body.classList.add("online-mode");
+    $("workspace-intro").hidden = true;
     $("editor-workspace").hidden = true;
     $("editor-actions").hidden = true;
     $("new-menu").hidden = true;
     $("save-design").hidden = true;
     $("table-field").hidden = true;
     $("menu-url").readOnly = true;
-    $("online-panel").hidden = false;
-    reportSave("매장 주소로 메뉴판 공개");
+    $("auth-panel").hidden = false;
+    reportSave("");
     import("/online.js")
       .then(({ mount }) => mount({
         snapshot: () => structuredClone({ ...state, design: designDraft }),
@@ -3246,7 +3290,7 @@ var qrcode = function() {
         },
         notify: reportSave
       }))
-      .catch(() => showIssue("online-status", "온라인 작업실을 불러오지 못했어요. 잠시 후 다시 열어주세요."));
+      .catch(() => showIssue("auth-status", "온라인 작업실을 불러오지 못했어요. 잠시 후 다시 열어주세요."));
   }
 })();
 </script>

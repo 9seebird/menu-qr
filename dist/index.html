@@ -83,7 +83,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .online-panel{margin:0 0 14px;padding:14px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
 .online-row{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin-top:9px}
 .online-row .field{flex:1 1 145px}
-.online-panel select{width:100%;min-height:39px;border:1px solid #dedfeb;border-radius:8px;padding:6px 9px;background:white;color:var(--ink)}
 .slug-control{display:flex;align-items:stretch;min-width:0;border:1px solid #dedfeb;border-radius:8px;background:white}
 .slug-control .slug-prefix{display:flex;align-items:center;flex:none;padding:0 8px;border-right:1px solid var(--line);background:#f7f8fa;color:var(--sub);font-weight:500;font-size:12px;border-radius:7px 0 0 7px}
 .slug-control input:not([type="checkbox"]){flex:1;border:0;border-radius:0 7px 7px 0}
@@ -112,13 +111,37 @@ h3{font-size:16px}
 .design-choice input:focus-visible + span{outline:3px solid #6660ec;outline-offset:2px}
 .design-style{display:flex;align-items:end;gap:9px;flex-wrap:wrap}
 .design-style .field{flex:1;min-width:105px}
-.design-style select{font:inherit;font-weight:450;min-height:39px;border:1px solid #dedfeb;border-radius:8px;padding:6px 9px;background:white;color:var(--ink);cursor:pointer}
 .design-save{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .design-save .note{margin:0;flex:1 1 145px}
 .logo-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .store-fields{display:grid;grid-template-columns:1fr 1.3fr;gap:12px;margin-top:13px}
 .field{display:grid;gap:5px;align-content:start;min-width:0;font-size:14px;font-weight:670}
 .field span small{color:var(--sub);font-size:12px;font-weight:450}
+.select-control{position:relative;display:block;min-width:0}
+.studio-select{appearance:none;display:block;width:100%;min-width:0;min-height:39px;border:1px solid #dedfeb;border-radius:8px;padding:7px 34px 7px 11px;background:#fff;color:var(--ink);font-weight:550;text-overflow:ellipsis;cursor:pointer;-webkit-tap-highlight-color:#39319224}
+.studio-select:enabled:hover{border-color:#bbb7d6;background:#fbfaff}
+.studio-select:focus-visible{outline:3px solid #6660ec;outline-offset:2px}
+.studio-select:disabled{background:#f6f6f9;color:var(--sub);cursor:default}
+.select-control::after{content:"";position:absolute;top:50%;inset-inline-end:15px;width:7px;height:7px;border:solid #555a70;border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.select-control:has(select:disabled)::after{opacity:.55}
+.accent-control,#menu-accent option{--swatch:#25252b}
+.accent-control:has(option[value="blue"]:checked),#menu-accent option[value="blue"]{--swatch:#263858}
+.accent-control:has(option[value="wine"]:checked),#menu-accent option[value="wine"]{--swatch:#642a43}
+.accent-control:has(option[value="coffee"]:checked),#menu-accent option[value="coffee"]{--swatch:#483329}
+.accent-control .studio-select{padding-inline-start:33px}
+.accent-control::before{content:"";position:absolute;top:50%;inset-inline-start:12px;width:12px;height:12px;border-radius:4px;background:var(--swatch);transform:translateY(-50%);pointer-events:none}
+@supports (appearance:base-select) and selector(::picker(select)){
+  .studio-select{appearance:base-select;display:flex;align-items:center}
+  .studio-select::picker-icon{display:none}
+  .studio-select:open{border-color:#a19acb;background:#fbfaff}
+  .select-control:has(select:open)::after{transform:translateY(-30%) rotate(225deg)}
+  .studio-select::picker(select){appearance:base-select;inline-size:anchor-size(width);min-inline-size:0;max-block-size:min(18rem,60dvh);margin-block:5px;padding:5px;border:1px solid #e0deea;border-radius:12px;background:#fff;color:var(--ink);box-shadow:0 10px 28px #24203c24;overscroll-behavior:contain}
+  .studio-select option{display:flex;align-items:center;gap:9px;min-height:37px;padding:7px 10px;border-radius:7px;white-space:normal;overflow-wrap:anywhere;font-size:14px;font-weight:520}
+  .studio-select option:hover,.studio-select option:focus-visible{background:#f6f5fa}
+  .studio-select option:checked{background:var(--soft);color:var(--pine);font-weight:670}
+  .studio-select option::checkmark{order:1;flex:none;margin-inline-start:auto}
+  #menu-accent option::before{content:"";flex:none;width:12px;height:12px;border-radius:4px;background:var(--swatch)}
+}
 input:not([type="checkbox"]),textarea{width:100%;min-width:0;color:var(--ink);background:#fff;border:1px solid #dedfeb;border-radius:8px;padding:8px 10px;font-weight:450}
 input::placeholder,textarea::placeholder{color:#6a6c7b}
 input[type="file"]{padding:5px;font-size:13px}
@@ -177,7 +200,7 @@ body:has(.export-panel[open]){overflow:hidden}
 .print-sheet{display:none}
 @media(max-width:630px){.export-grid{grid-template-columns:1fr;gap:16px}.export-grid section+section{padding:15px 0 0;border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:840px){.shell{padding-inline:18px}.workspace{gap:14px}.editor,.export-panel{padding:16px}.menu-edit{grid-template-columns:1fr}.menu-list{display:flex;flex-wrap:wrap}.menu-select{display:block;width:auto}.menu-select strong{margin-right:5px}.preview-head{padding:13px 15px}}
-@media(max-width:630px){.shell{padding-inline:13px}.top{min-height:58px}.intro{padding:21px 0 15px}.workspace{grid-template-columns:1fr;grid-template-areas:"editor" "preview"}.store-fields{grid-template-columns:1fr}.button{min-height:42px}input:not([type="checkbox"]),textarea{font-size:16px}}
+@media(max-width:630px){.shell{padding-inline:13px}.top{min-height:58px}.intro{padding:21px 0 15px}.workspace{grid-template-columns:1fr;grid-template-areas:"editor" "preview"}.store-fields{grid-template-columns:1fr}.button,.studio-select{min-height:42px}input:not([type="checkbox"]),textarea{font-size:16px}}
 @media(max-width:540px){.account-email,#account-bar .save-status{display:none}.online-panel{padding:13px}#sign-out,.auth-form .auth-links .button{min-height:42px}}
 @media print{body{background:white;color:#111;overflow:visible!important}.shell,.preview,.export-panel,.export-panel::backdrop{display:none!important}body[data-qr-print="ready"] .print-sheet{display:grid;justify-items:center;gap:8px;width:75mm;margin:15mm auto;padding:8mm;border:1px solid #aaa;text-align:center;overflow-wrap:anywhere}.print-sheet img{width:50mm;height:50mm}.print-sheet p{margin:0}}
 </style>
@@ -231,7 +254,9 @@ body:has(.export-panel[open]){overflow:hidden}
     <section class="online-panel" id="online-panel" aria-labelledby="online-title" hidden>
       <h2 id="online-title">매장 메뉴판</h2>
       <form id="publish-form" class="online-row" hidden>
-        <label class="field"><span>내 매장</span><select id="owned-menus"><option value="">새 메뉴판</option></select></label>
+        <label class="field"><span>내 매장</span><span class="select-control">
+          <select class="studio-select" id="owned-menus"><option value="">새 메뉴판</option></select>
+        </span></label>
         <label class="field"><span>공개 주소</span><span class="slug-control">
           <span class="slug-prefix" id="slug-prefix" aria-hidden="true"></span>
           <input id="shop-slug" placeholder="dongne" minlength="3" maxlength="40" autocapitalize="off" spellcheck="false" required>
@@ -298,12 +323,14 @@ body:has(.export-panel[open]){overflow:hidden}
             </div>
           </fieldset>
           <div class="design-style">
-            <label class="field"><span>포인트 색상</span><select id="menu-accent">
-              <option value="ink">검정</option>
-              <option value="blue">네이비</option>
-              <option value="wine">와인</option>
-              <option value="coffee">브라운</option>
-            </select></label>
+            <label class="field"><span>포인트 색상</span><span class="select-control accent-control">
+              <select class="studio-select" id="menu-accent">
+                <option value="ink">검정</option>
+                <option value="blue">네이비</option>
+                <option value="wine">와인</option>
+                <option value="coffee">브라운</option>
+              </select>
+            </span></label>
             <div class="logo-tools">
               <label class="button file-control"><span id="logo-action">로고 추가</span><input type="file" id="menu-logo" accept="image/*" aria-describedby="logo-status"></label>
               <button type="button" class="button" id="remove-logo" hidden>로고 삭제</button>

@@ -11,6 +11,7 @@
 .guest-menu[data-accent="wine"]{--shop-accent:#642a43}
 .guest-menu[data-accent="coffee"]{--shop-accent:#483329}
 .guest-menu *{box-sizing:border-box}
+.guest-menu [hidden]{display:none!important}
 .guest-hero{padding:16px clamp(17px,5vw,25px) 16px;border-top:3px solid var(--shop-accent);border-bottom:1px solid var(--line)}
 .guest-identity{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .guest-logo{flex:none;width:46px;height:46px;padding:3px;border-radius:7px;object-fit:contain;background:#fff}
@@ -18,9 +19,12 @@
 .guest-hero h1{margin:0;font-size:clamp(21px,5vw,27px);letter-spacing:-.04em;line-height:1.25;font-weight:735;color:var(--shop-accent)}
 .guest-hero p{white-space:pre-line;margin:7px 0 0;color:var(--soft);font-size:14px;line-height:1.55}
 .guest-table{display:inline-block;margin-top:8px;padding:2px 8px;border:1px solid #ded8cf;border-radius:5px;color:var(--shop-accent);font-size:12px}
-.guest-categories{display:flex;flex-wrap:wrap;gap:6px;padding:10px clamp(17px,5vw,25px);border-bottom:1px solid var(--line)}
-.guest-categories a{padding:4px 9px;border:1px solid #e1dcd4;border-radius:7px;color:var(--shop-accent);background:#fffdfa;font-size:13px;font-weight:640;text-decoration:none}
-.guest-categories a:focus-visible,.guest-categories a:hover{background:#f4efea}
+.guest-categories{position:sticky;top:0;z-index:1;display:flex;gap:7px;overflow-x:auto;padding:10px clamp(17px,5vw,25px);border-bottom:1px solid var(--line);background:var(--paper);scrollbar-width:thin}
+.guest-categories button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:7px 12px;border:1px solid #e1dcd4;border-radius:8px;color:var(--shop-accent);background:#fffdfa;font:inherit;font-size:13px;font-weight:640;cursor:pointer}
+.guest-categories button[aria-selected="true"]{background:var(--shop-accent);border-color:var(--shop-accent);color:#fff}
+.guest-categories button:focus-visible{outline:2px solid var(--shop-accent);outline-offset:2px}
+.guest-categories button:hover{border-color:var(--shop-accent)}
+.guest-category-count{font-size:11px;font-weight:500;opacity:.75}
 .guest-items{padding:1px clamp(17px,5vw,25px) 17px}
 .guest-section{margin-top:17px;scroll-margin-top:12px}
 .guest-section h2{margin:0 0 3px;color:var(--shop-accent);font-size:16px;letter-spacing:-.03em}
@@ -88,18 +92,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .slug-control input:not([type="checkbox"]){flex:1;border:0;border-radius:0 7px 7px 0}
 .publish-link{margin-top:10px;overflow-wrap:anywhere}
 .publish-link a{color:var(--pine);font-size:14px}
-.online-error{color:#8e3f31}
+.note.online-error{color:#8e3f31}
 .online-mode .export-controls{grid-template-columns:minmax(0,1fr)}
 .workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.65fr);grid-template-areas:"editor preview";gap:14px;align-items:start}
 .editor,.preview,.export-panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);min-width:0}
 .editor{grid-area:editor;padding:18px;box-shadow:0 2px 5px #20203608}
 .preview{grid-area:preview;overflow:hidden;box-shadow:0 2px 5px #20203608}
-.preview-head{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:14px 16px}
-#preview-content{margin:0 12px 12px;border:1px solid #e9e5df;border-radius:8px;overflow:hidden}
+.preview-head{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:12px 16px}
+.preview-head .button{font-size:13px}
+#preview-content{max-block-size:min(34rem,70vh);margin:0 12px 12px;border:1px solid #e9e5df;border-radius:8px;overflow:auto;scrollbar-gutter:stable}
+.preview-warning{margin:0 12px 9px;padding:8px 10px;border-radius:7px;background:#faefeb;color:#873b30;font-size:13px}
 h2,h3{margin:0;letter-spacing:-.035em}
 h2{font-size:16px;font-weight:720}
 h3{font-size:16px}
-.preview-head span{color:var(--sub);font-size:13px}
 .design-controls{display:grid;gap:10px;padding:0 16px 13px}
 .design-controls fieldset{min-width:0;margin:0;padding:0;border:0}
 .design-controls legend{margin-bottom:5px;padding:0;font-size:14px;font-weight:700}
@@ -155,15 +160,26 @@ textarea{resize:vertical;min-height:66px}
 .button.primary{background:var(--pine);border-color:var(--pine);color:#fff}
 .button.primary:hover{background:#2c2676}
 .button.remove{color:#893e30}
-.menu-edit{display:grid;grid-template-columns:minmax(120px,.7fr) minmax(0,1.45fr);gap:13px;margin-top:11px}
-.menu-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;align-content:start}
+.menu-edit{display:grid;grid-template-columns:minmax(120px,.7fr) minmax(0,1.45fr);gap:13px;align-items:start;margin-top:11px}
+.menu-list{position:relative;list-style:none;margin:0;padding:4px;display:grid;gap:6px;align-content:start;max-block-size:27rem;overflow:auto;scrollbar-width:thin;border:1px solid var(--line);border-radius:10px;background:#fafafd}
+.menu-list li{min-width:0}
 .menu-select{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:8px 9px;border:1px solid transparent;border-radius:8px;background:transparent;text-align:left;color:var(--ink);overflow-wrap:anywhere}
 .menu-select strong{font-size:14px}
 .menu-select span{color:var(--sub);font-size:12px}
 .menu-select:hover{background:#f6f6fa}.menu-select[aria-pressed="true"]{background:var(--soft);border-color:#c3bde8;color:var(--pine)}
+.menu-select[data-invalid="true"]{background:#fff8f6;border-color:#efd6cf}
+.menu-select[data-invalid="true"][aria-pressed="true"]{background:#faefeb;border-color:#bf7568;color:#81392f}
+.menu-select .menu-issue{color:#873b30;font-weight:650}
 .item-form{display:grid;gap:10px;padding:13px;background:#fff;border:1px solid var(--line);border-radius:12px}
-.item-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.item-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .item-name{grid-column:1/-1}
+.price-control{display:flex;align-items:center;min-width:0;border:1px solid #dedfeb;border-radius:8px;background:#fff}
+.price-control input:not([type="checkbox"]){flex:1;border:0;background:transparent}
+.price-control input:focus-visible{outline:0}
+.price-control:has(input:focus-visible){outline:3px solid #6660ec;outline-offset:2px}
+.price-unit{margin-inline-end:11px;color:var(--sub);font-size:13px;font-weight:550}
+#item-name[aria-invalid="true"],.price-control:has(input[aria-invalid="true"]){border-color:#bf7568}
+.item-grid .issue{margin:0;font-weight:500;overflow-wrap:anywhere}
 .photo-block{display:grid;gap:5px}
 .photo-block>span{font-size:14px;font-weight:670}
 .photo-block small{color:var(--sub);font-size:12px;font-weight:450}
@@ -181,7 +197,7 @@ textarea{resize:vertical;min-height:66px}
 .export-panel{width:min(760px,calc(100% - 24px));max-height:calc(100% - 24px);padding:22px;color:var(--ink);box-shadow:0 16px 54px #17182126}
 .export-panel::backdrop{background:#18192370}
 .export-panel[open]{overscroll-behavior:contain}
-body:has(.export-panel[open]){overflow:hidden}
+body:has(dialog[open]){overflow:hidden}
 .export-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .export-head h2{font-size:23px}
 .export-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;margin-top:12px}
@@ -198,8 +214,23 @@ body:has(.export-panel[open]){overflow:hidden}
 .qr-result-info{min-width:0;flex:1 1 164px}
 .qr-result-info a.target{display:block;margin:4px 0 9px;color:var(--pine);font-size:13px;overflow-wrap:anywhere}
 .print-sheet{display:none}
+.studio-dialog{width:min(440px,calc(100% - 24px));max-height:calc(100% - 24px);margin:auto;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:0 16px 54px #17182126}
+.studio-dialog::backdrop{background:#18192370}
+.studio-dialog h2{font-size:18px}
+.category-form{display:grid;gap:13px}
+.category-form .action-row{justify-content:flex-end}
+.category-order{list-style:none;display:grid;gap:7px;max-height:55vh;overflow:auto;margin:14px 0;padding:2px}
+.category-order li{display:flex;align-items:center;gap:6px;padding:8px 9px;border:1px solid var(--line);border-radius:8px}
+.category-order-name{flex:1;min-width:0;font-size:14px;font-weight:650;overflow-wrap:anywhere}
+.category-order-count{margin-left:6px;color:var(--sub);font-size:12px;font-weight:450}
+.category-order .button{min-width:36px;min-height:36px;padding:4px 9px;color:var(--ink);font-size:17px}
+#category-order-status:empty{margin:0}
+.large-preview{width:min(680px,calc(100% - 24px));padding:0}
+.large-preview[open]{display:flex;flex-direction:column}
+.large-preview .preview-head{flex:none;border-bottom:1px solid var(--line)}
+#large-preview-content{min-height:0;overflow:auto;scrollbar-gutter:stable}
 @media(max-width:630px){.export-grid{grid-template-columns:1fr;gap:16px}.export-grid section+section{padding:15px 0 0;border-left:0;border-top:1px solid var(--line)}}
-@media(max-width:840px){.shell{padding-inline:18px}.workspace{gap:14px}.editor,.export-panel{padding:16px}.menu-edit{grid-template-columns:1fr}.menu-list{display:flex;flex-wrap:wrap}.menu-select{display:block;width:auto}.menu-select strong{margin-right:5px}.preview-head{padding:13px 15px}}
+@media(max-width:840px){.shell{padding-inline:18px}.workspace{gap:14px}.editor,.export-panel{padding:16px}.menu-edit{grid-template-columns:minmax(0,1fr)}.menu-list{grid-template-columns:repeat(auto-fit,minmax(min(112px,100%),1fr));align-items:start;max-block-size:11rem}.preview-head{padding:12px 15px}}
 @media(max-width:630px){.shell{padding-inline:13px}.top{min-height:58px}.intro{padding:21px 0 15px}.workspace{grid-template-columns:1fr;grid-template-areas:"editor" "preview"}.store-fields{grid-template-columns:1fr}.button,.studio-select{min-height:42px}input:not([type="checkbox"]),textarea{font-size:16px}}
 @media(max-width:540px){.account-email,#account-bar .save-status{display:none}.online-panel{padding:13px}#sign-out,.auth-form .auth-links .button{min-height:42px}}
 @media print{body{background:white;color:#111;overflow:visible!important}.shell,.preview,.export-panel,.export-panel::backdrop{display:none!important}body[data-qr-print="ready"] .print-sheet{display:grid;justify-items:center;gap:8px;width:75mm;margin:15mm auto;padding:8mm;border:1px solid #aaa;text-align:center;overflow-wrap:anywhere}.print-sheet img{width:50mm;height:50mm}.print-sheet p{margin:0}}
@@ -222,6 +253,7 @@ body:has(.export-panel[open]){overflow:hidden}
       <div>
         <h1>메뉴판 만들기</h1>
         <p>메뉴를 입력하고 손님에게 보여줄 화면을 확인하세요.</p>
+        <p class="note" id="demo-notice" hidden>테스트 작업실 · 6개 분류, 메뉴 96개</p>
       </div>
       <div class="action-row" id="editor-actions">
         <button type="button" class="button" id="new-menu">빈 메뉴판으로 시작</button>
@@ -283,16 +315,32 @@ body:has(.export-panel[open]){overflow:hidden}
         <hr class="rule">
         <div class="section-head">
           <h2>메뉴 편집</h2>
-          <button type="button" class="button" id="add-item">+ 메뉴 추가</button>
+          <div class="action-row">
+            <button type="button" class="button" id="open-category-order" aria-haspopup="dialog" aria-controls="category-order-dialog">분류 순서</button>
+            <button type="button" class="button" id="add-item">+ 메뉴 추가</button>
+          </div>
         </div>
         <div class="menu-edit">
           <ul class="menu-list" id="item-list" aria-label="편집할 메뉴"></ul>
           <p id="empty-editor" class="empty-editor" hidden>메뉴를 추가해 이름과 가격을 입력하세요.</p>
           <div class="item-form" id="item-form" hidden>
             <div class="item-grid">
-              <label class="field item-name"><span>메뉴 이름</span><input id="item-name" maxlength="70" placeholder="예. 등심 돈가스"></label>
-              <label class="field"><span>분류</span><input id="item-category" maxlength="35" list="categories" placeholder="예. 식사"><datalist id="categories"></datalist></label>
-              <label class="field"><span>가격 <small>원</small></span><input id="item-price" inputmode="numeric" maxlength="13" placeholder="예. 12500" aria-describedby="item-issue"></label>
+              <div class="field item-name">
+                <label for="item-name">메뉴 이름</label>
+                <input id="item-name" maxlength="70" placeholder="예. 등심 돈가스" aria-describedby="name-issue">
+                <p class="issue" id="name-issue" hidden></p>
+              </div>
+              <label class="field"><span>분류</span><span class="select-control">
+                <select class="studio-select" id="item-category"></select>
+              </span></label>
+              <div class="field">
+                <label for="item-price">가격</label>
+                <span class="price-control">
+                  <input id="item-price" inputmode="numeric" maxlength="13" placeholder="예. 12500" aria-describedby="price-unit item-issue">
+                  <span class="price-unit" id="price-unit">원</span>
+                </span>
+                <p class="issue" id="item-issue" hidden></p>
+              </div>
             </div>
             <label class="field"><span>메뉴 설명 <small>선택</small></span><textarea id="item-description" maxlength="180" rows="2"></textarea></label>
             <div class="photo-block">
@@ -308,12 +356,11 @@ body:has(.export-panel[open]){overflow:hidden}
               <label class="toggle"><input type="checkbox" id="item-sold">품절</label>
               <button type="button" class="button remove" id="delete-item">메뉴 삭제</button>
             </div>
-            <p class="issue" id="item-issue" hidden></p>
           </div>
         </div>
       </section>
       <section class="preview" aria-labelledby="preview-title">
-        <div class="preview-head"><h2 id="preview-title">손님 화면</h2><span>미리보기</span></div>
+        <div class="preview-head"><h2 id="preview-title">손님 화면</h2><button type="button" class="button" id="open-preview" aria-haspopup="dialog" aria-controls="large-preview">크게 보기</button></div>
         <div class="design-controls">
           <fieldset>
             <legend>메뉴판 디자인</legend>
@@ -342,11 +389,39 @@ body:has(.export-panel[open]){overflow:hidden}
             <p class="note" id="design-status" role="status">저장한 디자인으로 HTML을 내려받을 수 있어요.</p>
           </div>
         </div>
-        <div id="preview-content"></div>
+        <p class="preview-warning" id="preview-warning" role="status" hidden></p>
+        <div id="preview-content" role="region" aria-label="실시간 메뉴판" tabindex="0"></div>
       </section>
     </div>
   </main>
 </div>
+<dialog class="studio-dialog" id="category-dialog" aria-labelledby="category-title">
+  <form class="category-form" id="category-form">
+    <h2 id="category-title">분류 추가</h2>
+    <label class="field"><span>분류 이름</span><input id="category-name" maxlength="35" placeholder="예. 주류" aria-describedby="category-issue" required autofocus></label>
+    <p class="issue" id="category-issue" hidden></p>
+    <div class="action-row">
+      <button type="button" class="button" id="cancel-category">취소</button>
+      <button type="submit" class="button primary">추가</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="studio-dialog" id="category-order-dialog" aria-labelledby="category-order-title">
+  <header class="section-head">
+    <h2 id="category-order-title">분류 순서</h2>
+    <button type="button" class="button" id="close-category-order" autofocus>닫기</button>
+  </header>
+  <p class="note">메뉴가 있는 분류 중 맨 위 분류가 먼저 열려요.</p>
+  <ol class="category-order" id="category-order-list"></ol>
+  <p class="note" id="category-order-status" role="status"></p>
+</dialog>
+<dialog class="studio-dialog large-preview" id="large-preview" aria-labelledby="large-preview-title">
+  <header class="preview-head">
+    <h2 id="large-preview-title">손님 화면 미리보기</h2>
+    <button type="button" class="button" id="close-preview" autofocus>닫기</button>
+  </header>
+  <div id="large-preview-content" role="region" aria-label="메뉴판 미리보기" tabindex="0"></div>
+</dialog>
 <dialog class="export-panel" id="export-panel" aria-labelledby="export-title">
     <header class="export-head">
       <h2 id="export-title">메뉴판 내보내기</h2>
@@ -2717,7 +2792,8 @@ var qrcode = function() {
 
   const $ = (id) => document.getElementById(id);
   const online = /^https?:$/.test(location.protocol) && /^\/studio\/?$/.test(location.pathname);
-  const storageKey = "qr-menu-studio:v1";
+  const demo = !online && new URLSearchParams(location.search).get("demo") === "large";
+  const storageKey = demo ? "qr-menu-studio:demo:v1" : "qr-menu-studio:v1";
   const defaultDesign = { layout: "list", accent: "ink", logo: "" };
   const accents = ["ink", "blue", "wine", "coffee"];
   const logoData = /^data:image\/png;base64,[A-Za-z0-9+/=]+$/;
@@ -2731,8 +2807,893 @@ var qrcode = function() {
       { id: "s4", name: "자몽 에이드", category: "음료", price: "6000", description: "", sold: true, photo: "" }
     ]
   };
-  let state = structuredClone(sample);
-  let selectedId = sample.items[0].id;
+  // BEGIN DEMO MENU
+  const demoMenu = {
+    "name": "트렌드키친",
+    "note": "6개 분류, 96개 메뉴가 들어 있는 테스트 메뉴판입니다.",
+    "categories": [
+      "식사",
+      "주류",
+      "안주",
+      "사이드",
+      "음료",
+      "디저트"
+    ],
+    "design": {
+      "layout": "list",
+      "accent": "wine",
+      "logo": ""
+    },
+    "items": [
+      {
+        "id": "demo-0-0",
+        "name": "등심 돈가스",
+        "category": "식사",
+        "price": "9000",
+        "description": "주문 후 준비해 드립니다.",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-0-1",
+        "name": "치즈 돈가스",
+        "category": "식사",
+        "price": "10000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-0-2",
+        "name": "안심 돈가스",
+        "category": "식사",
+        "price": "11000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-0-3",
+        "name": "새우 볶음밥",
+        "category": "식사",
+        "price": "12000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-0-4",
+        "name": "김치 볶음밥",
+        "category": "식사",
+        "price": "13000",
+        "description": "주문 후 준비해 드립니다.",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-0-5",
+        "name": "불고기 덮밥",
+        "category": "식사",
+        "price": "9000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-0-6",
+        "name": "연어 덮밥",
+        "category": "식사",
+        "price": "10000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-0-7",
+        "name": "닭고기 덮밥",
+        "category": "식사",
+        "price": "11000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-0-8",
+        "name": "버섯 크림파스타",
+        "category": "식사",
+        "price": "12000",
+        "description": "주문 후 준비해 드립니다.",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-0-9",
+        "name": "토마토 파스타",
+        "category": "식사",
+        "price": "13000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-0-10",
+        "name": "명란 오일파스타",
+        "category": "식사",
+        "price": "9000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-0-11",
+        "name": "해산물 리소토",
+        "category": "식사",
+        "price": "10000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-0-12",
+        "name": "차돌 우동",
+        "category": "식사",
+        "price": "11000",
+        "description": "주문 후 준비해 드립니다.",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-0-13",
+        "name": "소고기 카레",
+        "category": "식사",
+        "price": "12000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-0-14",
+        "name": "매콤 비빔국수",
+        "category": "식사",
+        "price": "13000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-0-15",
+        "name": "들기름 막국수",
+        "category": "식사",
+        "price": "9000",
+        "description": "",
+        "sold": true,
+        "photo": ""
+      },
+      {
+        "id": "demo-1-0",
+        "name": "생맥주 500ml",
+        "category": "주류",
+        "price": "5000",
+        "description": "주문 후 준비해 드립니다.",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-1-1",
+        "name": "라거 병맥주",
+        "category": "주류",
+        "price": "6000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-1-2",
+        "name": "페일에일",
+        "category": "주류",
+        "price": "7000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-1-3",
+        "name": "밀맥주",
+        "category": "주류",
+        "price": "8000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-1-4",
+        "name": "흑맥주",
+        "category": "주류",
+        "price": "9000",
+        "description": "주문 후 준비해 드립니다.",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-1-5",
+        "name": "논알코올 맥주",
+        "category": "주류",
+        "price": "5000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-1-6",
+        "name": "소주",
+        "category": "주류",
+        "price": "6000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-1-7",
+        "name": "청하",
+        "category": "주류",
+        "price": "7000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-1-8",
+        "name": "막걸리",
+        "category": "주류",
+        "price": "8000",
+        "description": "주문 후 준비해 드립니다.",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-1-9",
+        "name": "유자 하이볼",
+        "category": "주류",
+        "price": "9000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-1-10",
+        "name": "레몬 하이볼",
+        "category": "주류",
+        "price": "5000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-1-11",
+        "name": "진저 하이볼",
+        "category": "주류",
+        "price": "6000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-1-12",
+        "name": "레드와인 한 잔",
+        "category": "주류",
+        "price": "7000",
+        "description": "주문 후 준비해 드립니다.",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-1-13",
+        "name": "화이트와인 한 잔",
+        "category": "주류",
+        "price": "8000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-1-14",
+        "name": "스파클링와인 한 잔",
+        "category": "주류",
+        "price": "9000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-1-15",
+        "name": "매실주",
+        "category": "주류",
+        "price": "5000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-2-0",
+        "name": "닭다리살 구이",
+        "category": "안주",
+        "price": "12000",
+        "description": "주문 후 준비해 드립니다.",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-2-1",
+        "name": "소시지 모둠",
+        "category": "안주",
+        "price": "13000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-2-2",
+        "name": "감바스",
+        "category": "안주",
+        "price": "14000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-2-3",
+        "name": "치킨 가라아게",
+        "category": "안주",
+        "price": "15000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-2-4",
+        "name": "매콤 닭강정",
+        "category": "안주",
+        "price": "16000",
+        "description": "주문 후 준비해 드립니다.",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-2-5",
+        "name": "오징어 튀김",
+        "category": "안주",
+        "price": "12000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-2-6",
+        "name": "두부김치",
+        "category": "안주",
+        "price": "13000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-2-7",
+        "name": "해물 파전",
+        "category": "안주",
+        "price": "14000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-2-8",
+        "name": "김치전",
+        "category": "안주",
+        "price": "15000",
+        "description": "주문 후 준비해 드립니다.",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-2-9",
+        "name": "골뱅이 소면",
+        "category": "안주",
+        "price": "16000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-2-10",
+        "name": "차돌 숙주볶음",
+        "category": "안주",
+        "price": "12000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-2-11",
+        "name": "바지락 술찜",
+        "category": "안주",
+        "price": "13000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-2-12",
+        "name": "버터구이 오징어",
+        "category": "안주",
+        "price": "14000",
+        "description": "주문 후 준비해 드립니다.",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-2-13",
+        "name": "먹태와 소스",
+        "category": "안주",
+        "price": "15000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-2-14",
+        "name": "치즈 플레이트",
+        "category": "안주",
+        "price": "16000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-2-15",
+        "name": "과일 플레이트",
+        "category": "안주",
+        "price": "12000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-3-0",
+        "name": "감자튀김",
+        "category": "사이드",
+        "price": "3000",
+        "description": "주문 후 준비해 드립니다.",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-3-1",
+        "name": "트러플 감자튀김",
+        "category": "사이드",
+        "price": "4000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-3-2",
+        "name": "고구마튀김",
+        "category": "사이드",
+        "price": "5000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-3-3",
+        "name": "어니언링",
+        "category": "사이드",
+        "price": "6000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-3-4",
+        "name": "치즈스틱",
+        "category": "사이드",
+        "price": "7000",
+        "description": "주문 후 준비해 드립니다.",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-3-5",
+        "name": "새우튀김",
+        "category": "사이드",
+        "price": "3000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-3-6",
+        "name": "미니 샐러드",
+        "category": "사이드",
+        "price": "4000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-3-7",
+        "name": "그린 샐러드",
+        "category": "사이드",
+        "price": "5000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-3-8",
+        "name": "코울슬로",
+        "category": "사이드",
+        "price": "6000",
+        "description": "주문 후 준비해 드립니다.",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-3-9",
+        "name": "콘치즈",
+        "category": "사이드",
+        "price": "7000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-3-10",
+        "name": "버터 옥수수",
+        "category": "사이드",
+        "price": "3000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-3-11",
+        "name": "구운 버섯",
+        "category": "사이드",
+        "price": "4000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-3-12",
+        "name": "계란말이",
+        "category": "사이드",
+        "price": "5000",
+        "description": "주문 후 준비해 드립니다.",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-3-13",
+        "name": "주먹밥",
+        "category": "사이드",
+        "price": "6000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-3-14",
+        "name": "공깃밥",
+        "category": "사이드",
+        "price": "7000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-3-15",
+        "name": "갈릭 브레드",
+        "category": "사이드",
+        "price": "3000",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-4-0",
+        "name": "아메리카노",
+        "category": "음료",
+        "price": "3500",
+        "description": "주문 후 준비해 드립니다.",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-4-1",
+        "name": "카페라테",
+        "category": "음료",
+        "price": "4500",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-4-2",
+        "name": "바닐라라테",
+        "category": "음료",
+        "price": "5500",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-4-3",
+        "name": "콜드브루",
+        "category": "음료",
+        "price": "6500",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-4-4",
+        "name": "초콜릿라테",
+        "category": "음료",
+        "price": "7500",
+        "description": "주문 후 준비해 드립니다.",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-4-5",
+        "name": "말차라테",
+        "category": "음료",
+        "price": "3500",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-4-6",
+        "name": "복숭아 아이스티",
+        "category": "음료",
+        "price": "4500",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-4-7",
+        "name": "레몬 아이스티",
+        "category": "음료",
+        "price": "5500",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-4-8",
+        "name": "자몽 에이드",
+        "category": "음료",
+        "price": "6500",
+        "description": "주문 후 준비해 드립니다.",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-4-9",
+        "name": "레몬 에이드",
+        "category": "음료",
+        "price": "7500",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-4-10",
+        "name": "청포도 에이드",
+        "category": "음료",
+        "price": "3500",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-4-11",
+        "name": "유자 에이드",
+        "category": "음료",
+        "price": "4500",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-4-12",
+        "name": "오렌지 주스",
+        "category": "음료",
+        "price": "5500",
+        "description": "주문 후 준비해 드립니다.",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-4-13",
+        "name": "사과 주스",
+        "category": "음료",
+        "price": "6500",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-4-14",
+        "name": "탄산수",
+        "category": "음료",
+        "price": "7500",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-4-15",
+        "name": "콜라",
+        "category": "음료",
+        "price": "3500",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-5-0",
+        "name": "바닐라 아이스크림",
+        "category": "디저트",
+        "price": "4500",
+        "description": "주문 후 준비해 드립니다.",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-5-1",
+        "name": "초콜릿 아이스크림",
+        "category": "디저트",
+        "price": "5500",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-5-2",
+        "name": "딸기 셔벗",
+        "category": "디저트",
+        "price": "6500",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-5-3",
+        "name": "레몬 셔벗",
+        "category": "디저트",
+        "price": "7500",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-5-4",
+        "name": "바스크 치즈케이크",
+        "category": "디저트",
+        "price": "8500",
+        "description": "주문 후 준비해 드립니다.",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-5-5",
+        "name": "초콜릿 케이크",
+        "category": "디저트",
+        "price": "4500",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-5-6",
+        "name": "당근 케이크",
+        "category": "디저트",
+        "price": "5500",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-5-7",
+        "name": "티라미수",
+        "category": "디저트",
+        "price": "6500",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-5-8",
+        "name": "초콜릿 브라우니",
+        "category": "디저트",
+        "price": "7500",
+        "description": "주문 후 준비해 드립니다.",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-5-9",
+        "name": "플레인 스콘",
+        "category": "디저트",
+        "price": "8500",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-5-10",
+        "name": "얼그레이 스콘",
+        "category": "디저트",
+        "price": "4500",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-5-11",
+        "name": "버터 쿠키",
+        "category": "디저트",
+        "price": "5500",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-5-12",
+        "name": "아몬드 휘낭시에",
+        "category": "디저트",
+        "price": "6500",
+        "description": "주문 후 준비해 드립니다.",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-5-13",
+        "name": "레몬 마들렌",
+        "category": "디저트",
+        "price": "7500",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-5-14",
+        "name": "크루아상",
+        "category": "디저트",
+        "price": "8500",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      },
+      {
+        "id": "demo-5-15",
+        "name": "애플파이",
+        "category": "디저트",
+        "price": "4500",
+        "description": "",
+        "sold": false,
+        "photo": ""
+      }
+    ]
+  };
+  // END DEMO MENU
+  let state = structuredClone(demo ? demoMenu : sample);
+  let selectedId = state.items[0].id;
   let qrPng = "";
   let loadError = false;
   let logoRequest = 0;
@@ -2757,6 +3718,7 @@ var qrcode = function() {
     accent: accents.includes(storedDesign?.accent) ? storedDesign.accent : defaultDesign.accent,
     logo: logoData.test(storedDesign?.logo) ? storedDesign.logo : defaultDesign.logo
   };
+  state.categories = menuCategories(state);
   let designDraft = { ...state.design };
 
   function reportSave(message, error = false) {
@@ -2771,7 +3733,7 @@ var qrcode = function() {
     }
     try {
       localStorage.setItem(storageKey, JSON.stringify(state));
-      reportSave("이 브라우저에 저장됨");
+      reportSave(state.items.some(needsMenuInput) ? "작성 중인 메뉴 임시 보관됨" : "이 브라우저에 저장됨");
       return true;
     } catch {
       reportSave("자동 저장 실패 · 닫기 전에 HTML을 내려받으세요.", true);
@@ -2794,22 +3756,39 @@ var qrcode = function() {
     return Number(normalized.replaceAll(",", ""));
   }
 
-  function groupItems(items) {
-    const groups = new Map();
-    for (const item of items) {
-      if (!item.name.trim() || priceValue(item.price) === null) continue;
+  function needsMenuInput(item) {
+    return !item.name.trim() || priceValue(item.price) === null;
+  }
+
+  function menuCategories(menu) {
+    const saved = Array.isArray(menu.categories) ? menu.categories : [];
+    const names = [...saved, ...menu.items.map((item) => item.category.trim() || "기타")];
+    return [...new Set(names.filter((name) => typeof name === "string")
+      .map((name) => name.trim().slice(0, 35)).filter(Boolean))];
+  }
+
+  function groupItems(menu) {
+    const groups = new Map(menuCategories(menu).map((name) => [name, []]));
+    for (const item of menu.items) {
+      if (needsMenuInput(item)) continue;
       const category = item.category.trim() || "기타";
       if (!groups.has(category)) groups.set(category, []);
       groups.get(category).push(item);
     }
-    return [...groups];
+    return [...groups].filter(([, items]) => items.length);
   }
 
-  function guestMenu(menu, design = menu.design, table = "") {
+  function guestMenu(menu, design = menu.design, table = "", idPrefix = "", selectedCategory = null) {
     const h = escapeHtml;
-    const groups = groupItems(menu.items);
-    const links = groups.map(([category], index) =>
-      '<a href="#menu-group-' + index + '">' + h(category) + '</a>'
+    const groups = groupItems(menu);
+    const activeCategory = groups.some(([name]) => name === selectedCategory) ? selectedCategory : groups[0]?.[0];
+    const groupId = (index) => h(idPrefix + "menu-group-" + index);
+    const tabId = (index) => h(idPrefix + "menu-tab-" + index);
+    const links = groups.map(([category, items], index) =>
+      '<button type="button" role="tab" id="' + tabId(index) + '" aria-controls="' + groupId(index)
+      + '" aria-selected="' + (category === activeCategory) + '" tabindex="' + (category === activeCategory ? "0" : "-1")
+      + '" data-category="' + h(category) + '">' + h(category)
+      + '<span class="guest-category-count" aria-hidden="true">' + items.length + '</span></button>'
     ).join("");
     const sections = groups.map(([category, items], index) => {
       const dishes = items.map((item) => {
@@ -2823,7 +3802,8 @@ var qrcode = function() {
           + (item.sold ? '<span class="guest-sold">품절</span>' : '') + '</div>'
           + '<strong class="guest-price">' + money.format(priceValue(item.price)) + '원</strong></div></li>';
       }).join("");
-      return '<section class="guest-section" id="menu-group-' + index + '"><h2>' + h(category)
+      return '<section class="guest-section" role="tabpanel" tabindex="0" aria-labelledby="' + tabId(index)
+        + '" id="' + groupId(index) + '"' + (category === activeCategory ? "" : " hidden") + '><h2>' + h(category)
         + '</h2><ul>' + dishes + '</ul></section>';
     }).join("");
     const logo = design.logo ? '<img class="guest-logo" src="' + h(design.logo) + '" alt="" width="46" height="46">' : "";
@@ -2831,10 +3811,48 @@ var qrcode = function() {
       + '"><header class="guest-hero"><div class="guest-identity"><div><span class="guest-shop">메뉴판</span><h1>'
       + h(menu.name.trim() || "가게 이름") + '</h1></div>' + logo + '</div>'
       + (menu.note.trim() ? '<p>' + h(menu.note.trim()) + '</p>' : '')
-      + '<span class="guest-table" id="guest-table"' + (table ? '>테이블 ' + h(table) : ' hidden>') + '</span></header>'
-      + (links ? '<nav class="guest-categories" aria-label="메뉴 분류">' + links + '</nav>' : '')
+      + '<span class="guest-table" id="' + h(idPrefix + "guest-table") + '"' + (table ? '>테이블 ' + h(table) : ' hidden>') + '</span></header>'
+      + (links ? '<nav class="guest-categories" role="tablist" aria-label="메뉴 분류">' + links + '</nav>' : '')
       + '<div class="guest-items">' + (sections || '<p class="guest-empty">등록된 메뉴가 없습니다.</p>') + '</div></div>';
   }
+
+  function mountGuestTabs(root) {
+    function activate(tab, focus) {
+      const menu = tab.closest(".guest-menu");
+      for (const button of menu.querySelectorAll('[role="tab"]')) {
+        const selected = button === tab;
+        button.setAttribute("aria-selected", String(selected));
+        button.tabIndex = selected ? 0 : -1;
+      }
+      for (const panel of menu.querySelectorAll('[role="tabpanel"]')) {
+        panel.hidden = panel.id !== tab.getAttribute("aria-controls");
+      }
+      if (focus) tab.focus({ preventScroll: true });
+      const list = tab.parentElement;
+      const start = tab.offsetLeft;
+      const end = start + tab.offsetWidth;
+      if (start < list.scrollLeft) list.scrollLeft = start;
+      else if (end > list.scrollLeft + list.clientWidth) list.scrollLeft = end - list.clientWidth;
+    }
+
+    root.addEventListener("click", (event) => {
+      const tab = event.target.closest('.guest-menu [role="tab"]');
+      if (tab) activate(tab, false);
+    });
+    root.addEventListener("keydown", (event) => {
+      const tab = event.target.closest('.guest-menu [role="tab"]');
+      if (!tab || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      const tabs = [...tab.parentElement.querySelectorAll('[role="tab"]')];
+      const step = event.key === "ArrowRight" ? 1 : -1;
+      let next = (tabs.indexOf(tab) + step + tabs.length) % tabs.length;
+      if (event.key === "Home") next = 0;
+      if (event.key === "End") next = tabs.length - 1;
+      activate(tabs[next], true);
+    });
+  }
+
+  const guestTabScript = "(" + mountGuestTabs.toString() + ")(document);";
   // END GUEST RENDERER
 
   function showTable(container, value) {
@@ -2843,10 +3861,21 @@ var qrcode = function() {
     label.textContent = value ? "테이블 " + value : "";
   }
 
-  function renderPreview() {
-    $("preview-content").innerHTML = guestMenu(state, designDraft);
+  function renderPreview(reset = false) {
+    const selected = reset ? null : $("preview-content").querySelector('[role="tab"][aria-selected="true"]')?.dataset.category;
+    $("preview-content").innerHTML = guestMenu(state, designDraft, "", "", selected);
     showTable($("preview-content"), $("table-code").value.trim());
   }
+
+  $("open-preview").addEventListener("click", () => {
+    const table = $("table-code").value.trim();
+    $("large-preview-content").innerHTML = guestMenu(state, designDraft, table, "large-");
+    $("large-preview").showModal();
+  });
+  $("close-preview").addEventListener("click", () => $("large-preview").close());
+  $("large-preview").addEventListener("close", (event) => {
+    if (!event.currentTarget.open) $("large-preview-content").replaceChildren();
+  });
 
   function designChanged() {
     return designDraft.layout !== state.design.layout || designDraft.accent !== state.design.accent
@@ -2878,15 +3907,17 @@ var qrcode = function() {
     return state.items.find((item) => item.id === selectedId);
   }
 
-  function putOptions(list, values) {
-    list.replaceChildren(...[...values].map((value) => {
-      const option = document.createElement("option");
-      option.value = value;
-      return option;
-    }));
+  function renderCategories(item) {
+    const add = new Option("+ 새 분류 추가");
+    add.dataset.addCategory = "";
+    const category = $("item-category");
+    category.replaceChildren(new Option("분류 미지정", ""),
+      ...state.categories.map((name) => new Option(name, name)), add);
+    category.value = item.category.trim();
   }
 
   function renderList() {
+    let incomplete = 0;
     $("item-list").replaceChildren(...state.items.map((item) => {
       const row = document.createElement("li");
       const button = document.createElement("button");
@@ -2899,10 +3930,31 @@ var qrcode = function() {
       title.textContent = item.name.trim() || "새 메뉴";
       detail.textContent = item.sold ? "품절" : item.category.trim() || "분류 미지정";
       button.append(title, detail);
+      if (needsMenuInput(item)) {
+        incomplete++;
+        button.dataset.invalid = "true";
+        const issue = document.createElement("span");
+        issue.className = "menu-issue";
+        const missingName = item.name.trim() ? "" : "이름 입력 필요";
+        const priceIssue = priceValue(item.price) !== null ? "" : item.price.trim() ? "가격 오류" : "가격 입력 필요";
+        issue.textContent = [missingName, priceIssue].filter(Boolean).join(" · ");
+        button.append(issue);
+      }
       row.append(button);
       return row;
     }));
-    putOptions($("categories"), new Set(state.items.map((item) => item.category.trim()).filter(Boolean)));
+    const warning = incomplete ? `입력 확인이 필요한 메뉴 ${incomplete}개가 미리보기에서 빠졌어요.` : "";
+    if ($("preview-warning").textContent !== warning) showIssue("preview-warning", warning);
+  }
+
+  function revealSelectedItem() {
+    const list = $("item-list");
+    const selected = list.querySelector('[aria-pressed="true"]');
+    if (!selected) return;
+    const top = selected.offsetTop;
+    const bottom = top + selected.offsetHeight;
+    if (top < list.scrollTop) list.scrollTop = top;
+    else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
   }
 
   function showIssue(id, message) {
@@ -2912,20 +3964,23 @@ var qrcode = function() {
   }
 
   function renderValidation(item) {
-    const invalidPrice = item.price.trim() && priceValue(item.price) === null;
-    $("item-price").setAttribute("aria-invalid", String(Boolean(invalidPrice)));
-    showIssue("item-issue", invalidPrice ? "가격을 0~999,999,999원 사이의 숫자로 입력하세요." : "");
+    const missingName = !item.name.trim();
+    const invalidPrice = priceValue(item.price) === null;
+    $("item-name").setAttribute("aria-invalid", String(missingName));
+    $("item-price").setAttribute("aria-invalid", String(invalidPrice));
+    showIssue("name-issue", missingName ? "메뉴 이름을 입력하세요." : "");
+    const priceIssue = item.price.trim() ? "가격을 0~999,999,999원 사이의 숫자로 입력하세요." : "가격을 입력하세요.";
+    showIssue("item-issue", invalidPrice ? priceIssue : "");
   }
 
   const itemFields = {
     "item-name": "name",
-    "item-category": "category",
     "item-price": "price",
     "item-description": "description"
   };
 
   function showPhoto(item) {
-    const hasPhoto = Boolean(item.photo);
+    const hasPhoto = Boolean(item?.photo);
     $("photo-thumb").hidden = !hasPhoto;
     $("remove-photo").hidden = !hasPhoto;
     $("photo-action").textContent = hasPhoto ? "사진 바꾸기" : "사진 추가";
@@ -2939,14 +3994,19 @@ var qrcode = function() {
     $("empty-editor").hidden = Boolean(item);
     $("item-photo").value = "";
     showIssue("photo-status", "");
-    if (!item) return;
-    for (const [id, key] of Object.entries(itemFields)) $(id).value = item[key];
-    $("item-sold").checked = item.sold;
+    for (const [id, key] of Object.entries(itemFields)) $(id).value = item?.[key] ?? "";
+    $("item-sold").checked = Boolean(item?.sold);
     showPhoto(item);
+    if (!item) {
+      $("item-category").replaceChildren();
+      return;
+    }
+    renderCategories(item);
     renderValidation(item);
   }
 
   function update() {
+    state.categories = menuCategories(state);
     renderList();
     renderPreview();
     clearExportFeedback();
@@ -2955,9 +4015,13 @@ var qrcode = function() {
 
   function loadMenu(menu) {
     state = structuredClone(menu);
+    state.categories = menuCategories(state);
     designDraft = { ...state.design };
     selectedId = state.items[0]?.id;
     logoRequest++;
+    $("category-dialog").close();
+    $("category-order-dialog").close();
+    $("large-preview").close();
     $("shop-name").value = state.name;
     $("shop-note").value = state.note;
     $("menu-logo").value = "";
@@ -2965,7 +4029,9 @@ var qrcode = function() {
     renderList();
     renderForm();
     renderDesignControls();
-    renderPreview();
+    renderPreview(true);
+    $("item-list").scrollTop = 0;
+    $("preview-content").scrollTop = 0;
     clearExportFeedback();
   }
 
@@ -3016,7 +4082,9 @@ var qrcode = function() {
     selectedId = button.dataset.id;
     renderList();
     renderForm();
-    $("item-name").focus();
+    revealSelectedItem();
+    const item = selectedItem();
+    $(item.name.trim() && priceValue(item.price) === null ? "item-price" : "item-name").focus();
   });
   $("add-item").addEventListener("click", () => {
     selectedId = typeof crypto.randomUUID === "function"
@@ -3025,7 +4093,88 @@ var qrcode = function() {
     state.items.push({ id: selectedId, name: "", category: "", price: "", description: "", sold: false, photo: "" });
     renderForm();
     update();
+    revealSelectedItem();
     $("item-name").focus();
+  });
+  $("item-category").addEventListener("change", (event) => {
+    const select = event.currentTarget;
+    const item = selectedItem();
+    if (select.selectedOptions[0]?.hasAttribute("data-add-category")) {
+      select.value = item.category.trim();
+      $("category-name").value = "";
+      showIssue("category-issue", "");
+      $("category-dialog").showModal();
+      return;
+    }
+    item.category = select.value;
+    update();
+  });
+  $("cancel-category").addEventListener("click", () => $("category-dialog").close());
+  function renderCategoryOrder() {
+    const categories = menuCategories(state);
+    $("category-order-list").replaceChildren(...categories.map((name, index) => {
+      const row = document.createElement("li");
+      const label = document.createElement("span");
+      label.className = "category-order-name";
+      label.textContent = name;
+      const count = document.createElement("span");
+      count.className = "category-order-count";
+      count.textContent = state.items.filter((item) => (item.category.trim() || "기타") === name).length + "개";
+      label.append(count);
+      row.append(label);
+      for (const direction of [-1, 1]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "button";
+        button.textContent = direction === -1 ? "↑" : "↓";
+        button.setAttribute("aria-label", name + (direction === -1 ? " 위로 이동" : " 아래로 이동"));
+        button.dataset.category = name;
+        button.dataset.direction = direction;
+        button.disabled = index + direction < 0 || index + direction >= categories.length;
+        row.append(button);
+      }
+      return row;
+    }));
+    $("category-order-status").textContent = categories.length ? "" : "메뉴 분류를 추가하면 순서를 정할 수 있어요.";
+  }
+  $("open-category-order").addEventListener("click", () => {
+    renderCategoryOrder();
+    $("category-order-dialog").showModal();
+  });
+  $("close-category-order").addEventListener("click", () => $("category-order-dialog").close());
+  $("category-order-list").addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-category]");
+    if (!button || button.disabled) return;
+    const categories = menuCategories(state);
+    const index = categories.indexOf(button.dataset.category);
+    const destination = index + Number(button.dataset.direction);
+    [categories[index], categories[destination]] = [categories[destination], categories[index]];
+    state.categories = categories;
+    if (selectedItem()) renderCategories(selectedItem());
+    renderPreview(true);
+    clearExportFeedback();
+    save();
+    renderCategoryOrder();
+    $("category-order-status").textContent = button.dataset.category + " 분류를 " + (destination + 1) + "번째로 옮겼어요.";
+    const row = $("category-order-list").children[destination];
+    const next = [...row.querySelectorAll("button")].find((entry) => entry.dataset.direction === button.dataset.direction && !entry.disabled)
+      ?? row.querySelector("button:not(:disabled)");
+    next?.focus();
+  });
+  $("category-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = $("category-name").value.trim();
+    if (!name) {
+      showIssue("category-issue", "분류 이름을 입력하세요.");
+      $("category-name").focus();
+      return;
+    }
+    const item = selectedItem();
+    if (!state.categories.includes(name)) state.categories.push(name);
+    item.category = name;
+    renderCategories(item);
+    $("category-dialog").close();
+    update();
   });
   for (const [id, key] of Object.entries(itemFields)) {
     $(id).addEventListener("input", (event) => {
@@ -3048,6 +4197,7 @@ var qrcode = function() {
     selectedId = state.items[Math.min(index, state.items.length - 1)]?.id;
     renderForm();
     update();
+    revealSelectedItem();
     (selectedId ? $("item-name") : $("add-item")).focus();
   });
 
@@ -3150,7 +4300,7 @@ var qrcode = function() {
       + '<title>' + escapeHtml(state.name.trim()) + ' 메뉴판</title>'
       + '<style>body{margin:0;background:#efedea}[hidden]{display:none!important}'
       + $("guest-styles").textContent + '</style></head><body><main>' + guestMenu(state, online ? designDraft : state.design) + '</main>'
-      + '<script>' + tableScript + '<' + '/script></body></html>\n';
+      + '<script>' + guestTabScript + tableScript + '<' + '/script></body></html>\n';
   }
 
   function clearExportFeedback() {
@@ -3164,6 +4314,15 @@ var qrcode = function() {
     exportFixTarget = target;
     showIssue("export-issue", message);
     $("export-fix").hidden = false;
+  }
+
+  function selectIncompleteItem(index) {
+    const item = state.items[index];
+    selectedId = item.id;
+    renderList();
+    renderForm();
+    revealSelectedItem();
+    return item.name.trim() ? "item-price" : "item-name";
   }
 
   $("open-export").addEventListener("click", () => {
@@ -3187,13 +4346,10 @@ var qrcode = function() {
       showExportProblem("가게 이름을 입력하세요.", "shop-name");
       return;
     }
-    const incomplete = state.items.find((item) => !item.name.trim() || priceValue(item.price) === null);
-    if (incomplete) {
-      selectedId = incomplete.id;
-      renderList();
-      renderForm();
+    const incomplete = state.items.findIndex(needsMenuInput);
+    if (incomplete !== -1) {
       showExportProblem("작성 중인 메뉴의 이름과 가격을 입력하거나 해당 메뉴를 삭제하세요.",
-        incomplete.name.trim() ? "item-price" : "item-name");
+        selectIncompleteItem(incomplete));
       return;
     }
     if (!state.items.length) {
@@ -3286,11 +4442,14 @@ var qrcode = function() {
   });
   window.addEventListener("afterprint", () => document.body.removeAttribute("data-qr-print"));
 
+  mountGuestTabs(document);
+  $("demo-notice").hidden = !demo;
   renderList();
   renderForm();
   renderDesignControls();
   renderPreview();
-  reportSave(loadError ? "이전 입력을 불러오지 못해 예시 메뉴를 열었습니다." : "메뉴 변경 시 이 브라우저에 저장", loadError);
+  const initialSaveStatus = state.items.some(needsMenuInput) ? "작성 중인 메뉴 임시 보관됨" : "메뉴 변경 시 이 브라우저에 저장";
+  reportSave(loadError ? "이전 입력을 불러오지 못해 예시 메뉴를 열었습니다." : initialSaveStatus, loadError);
   if (online) {
     document.body.classList.add("online-mode");
     $("workspace-intro").hidden = true;
@@ -3306,6 +4465,7 @@ var qrcode = function() {
       .then(({ mount }) => mount({
         snapshot: () => structuredClone({ ...state, design: designDraft }),
         load: loadMenu,
+        focusIncompleteItem(index) { $(selectIncompleteItem(index)).focus(); },
         setUrl(url) {
           $("menu-url").value = url;
           $("make-qr").disabled = !url;

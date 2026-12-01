@@ -9,7 +9,8 @@ const files = new Map([
   ["/studio", ["index.html", "text/html"]],
   ["/online.js", ["online.js", "text/javascript"]],
   ["/sample-menu.html", ["sample-menu.html", "text/html"]],
-  ["/sample-menu-photo.html", ["sample-menu-photo.html", "text/html"]]
+  ["/sample-menu-photo.html", ["sample-menu-photo.html", "text/html"]],
+  ["/demo-menu.html", ["demo-menu.html", "text/html"]]
 ]);
 
 async function respond(url) {

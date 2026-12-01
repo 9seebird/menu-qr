@@ -1,11 +1,13 @@
-import { escapeHtml, guestMenu, guestStyles } from "../lib/guest-layout.mjs";
+import { createHash } from "node:crypto";
+import { escapeHtml, guestMenu, guestStyles, guestTabScript } from "../lib/guest-layout.mjs";
 import { cleanSlug, normalizeMenu } from "../lib/menu-site.mjs";
 import { supabaseConfig } from "../lib/supabase-config.mjs";
 
+const scriptHash = createHash("sha256").update(guestTabScript).digest("base64");
 const headers = {
   "Content-Type": "text/html; charset=utf-8",
   "Cache-Control": "no-store",
-  "Content-Security-Policy": "default-src 'none'; img-src data:; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
+  "Content-Security-Policy": "default-src 'none'; script-src 'sha256-" + scriptHash + "'; img-src data:; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
   "X-Content-Type-Options": "nosniff"
 };
 
@@ -15,7 +17,8 @@ function page(title, content, status = 200) {
     + "<title>" + escapeHtml(title) + "</title>"
     + '<style>body{margin:0;background:#efedea}[hidden]{display:none!important}'
     + '.menu-message{max-width:560px;margin:64px auto;padding:0 22px;font-family:system-ui,sans-serif}'
-    + guestStyles + "</style></head><body><main>" + content + "</main></body></html>", { status, headers });
+    + guestStyles + "</style></head><body><main>" + content + "</main>"
+    + "<script>" + guestTabScript + "</script></body></html>", { status, headers });
 }
 
 function message(text, status) {

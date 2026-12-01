@@ -77,7 +77,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .auth-links{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
 .auth-links .button{background:transparent;border-color:transparent;padding-inline:4px;color:var(--pine);font-size:13px}
 .auth-links .button:hover{background:var(--soft)}
-#auth-status{margin-top:10px}
+#auth-status:not(:empty){margin:0 0 12px;padding:9px 11px;border-radius:8px;background:var(--soft);color:var(--pine)}
+#auth-status.online-error:not(:empty){background:#faefeb;color:#8e3f31}
 #auth-status:empty{margin:0}
 .online-panel{margin:0 0 14px;padding:14px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
 .online-row{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin-top:9px}
@@ -205,6 +206,7 @@ body:has(.export-panel[open]){overflow:hidden}
       </div>
     </div>
     <section class="auth-panel" id="auth-panel" aria-label="매장 계정 로그인" hidden>
+      <p class="note" id="auth-status" role="status">작업실에 연결하고 있어요.</p>
       <form id="email-form" class="auth-form" hidden>
         <div class="auth-heading">
           <h1>이메일로 로그인</h1>
@@ -216,7 +218,7 @@ body:has(.export-panel[open]){overflow:hidden}
       <form id="code-form" class="auth-form" hidden>
         <div class="auth-heading">
           <h1>인증 코드 입력</h1>
-          <p>아래 이메일로 보낸 코드를 입력하세요.<strong id="code-destination"></strong></p>
+          <p>받은 메일에서 코드를 확인하세요.<strong id="code-destination"></strong></p>
         </div>
         <label class="field"><span>인증 코드</span><input id="account-code" inputmode="numeric" autocomplete="one-time-code" placeholder="······" pattern="[0-9]{6,8}" maxlength="8" required></label>
         <button type="submit" class="button primary">로그인</button>
@@ -225,7 +227,6 @@ body:has(.export-panel[open]){overflow:hidden}
           <button type="button" class="button" id="resend-code">코드 다시 받기</button>
         </div>
       </form>
-      <p class="note" id="auth-status" role="status">작업실에 연결하고 있어요.</p>
     </section>
     <section class="online-panel" id="online-panel" aria-labelledby="online-title" hidden>
       <h2 id="online-title">매장 메뉴판</h2>

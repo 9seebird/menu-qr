@@ -55,7 +55,7 @@ button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #6660ec;outline-offset:2px}
 [hidden]{display:none!important}
-.shell{max-width:1160px;margin:0 auto;padding:0 28px 48px}
+.shell{max-width:880px;margin:0 auto;padding:0 28px 48px}
 .top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:60px;border-bottom:1px solid var(--line);background:var(--bg)}
 .brand{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:740;letter-spacing:-.02em;white-space:nowrap}
 .brand-mark{display:grid;gap:3px;place-content:center;width:28px;height:28px;border-radius:7px;background:#20212a}
@@ -94,18 +94,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .publish-link a{color:var(--pine);font-size:14px}
 .note.online-error{color:#8e3f31}
 .online-mode .export-controls{grid-template-columns:minmax(0,1fr)}
-.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.65fr);grid-template-areas:"editor preview";gap:14px;align-items:start}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"editor" "preview";gap:14px;align-items:start}
 .editor,.preview,.export-panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);min-width:0}
 .editor{grid-area:editor;padding:18px;box-shadow:0 2px 5px #20203608}
 .preview{grid-area:preview;overflow:hidden;box-shadow:0 2px 5px #20203608}
 .preview-head{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:12px 16px}
 .preview-head .button{font-size:13px}
-#preview-content{margin:0 12px 12px;border:1px solid #e9e5df;border-radius:8px;overflow:clip}
-.preview-warning{margin:0 12px 9px;padding:8px 10px;border-radius:7px;background:#faefeb;color:#873b30;font-size:13px}
+.preview-warning{margin:10px 0 0;padding:8px 10px;border-radius:7px;background:#faefeb;color:#873b30;font-size:13px}
 h2,h3{margin:0;letter-spacing:-.035em}
 h2{font-size:16px;font-weight:720}
 h3{font-size:16px}
-.design-controls{display:grid;gap:10px;padding:0 16px 13px}
+.design-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0 16px 16px}
+.design-controls>.design-save,.design-controls>#logo-status{grid-column:1/-1}
 .design-controls fieldset{min-width:0;margin:0;padding:0;border:0}
 .design-controls legend{margin-bottom:5px;padding:0;font-size:14px;font-weight:700}
 .design-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -160,8 +160,12 @@ textarea{resize:vertical;min-height:66px}
 .button.primary{background:var(--pine);border-color:var(--pine);color:#fff}
 .button.primary:hover{background:#2c2676}
 .button.remove{color:#893e30}
-.menu-edit{display:grid;grid-template-columns:minmax(120px,.7fr) minmax(0,1.45fr);gap:13px;align-items:start;margin-top:11px}
-.menu-list{position:relative;list-style:none;margin:0;padding:4px;display:grid;gap:6px;align-content:start;max-block-size:27rem;overflow:auto;scrollbar-width:thin;border:1px solid var(--line);border-radius:10px;background:#fafafd}
+.menu-filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.menu-filters .button{gap:6px;min-height:38px;padding:6px 10px;color:var(--sub);font-size:13px;font-weight:600}
+.menu-filters .button[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+.menu-filter-count{font-size:12px;font-weight:450;opacity:.8}
+.menu-edit{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;align-items:start;margin-top:11px}
+.menu-list{position:relative;list-style:none;margin:0;padding:4px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:6px;align-content:start;align-items:start;max-block-size:11rem;overflow:auto;scrollbar-width:thin;border:1px solid var(--line);border-radius:10px;background:#fafafd}
 .menu-list li{min-width:0}
 .menu-select{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:8px 9px;border:1px solid transparent;border-radius:8px;background:transparent;text-align:left;color:var(--ink);overflow-wrap:anywhere}
 .menu-select strong{font-size:14px}
@@ -225,13 +229,14 @@ body:has(dialog[open]){overflow:hidden}
 .category-order-count{margin-left:6px;color:var(--sub);font-size:12px;font-weight:450}
 .category-order .button{min-width:36px;min-height:36px;padding:4px 9px;color:var(--ink);font-size:17px}
 #category-order-status:empty{margin:0}
-.large-preview{width:min(680px,calc(100% - 24px));padding:0}
+.large-preview{width:min(440px,calc(100% - 24px));padding:0}
 .large-preview[open]{display:flex;flex-direction:column}
 .large-preview .preview-head{flex:none;border-bottom:1px solid var(--line)}
+.large-preview .preview-warning{flex:none;margin:10px 12px}
 #large-preview-content{min-height:0;overflow:auto;scrollbar-gutter:stable}
 @media(max-width:630px){.export-grid{grid-template-columns:1fr;gap:16px}.export-grid section+section{padding:15px 0 0;border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:840px){.shell{padding-inline:18px}.workspace{gap:14px}.editor,.export-panel{padding:16px}.menu-edit{grid-template-columns:minmax(0,1fr)}.menu-list{grid-template-columns:repeat(auto-fit,minmax(min(112px,100%),1fr));align-items:start;max-block-size:11rem}.preview-head{padding:12px 15px}}
-@media(max-width:630px){.shell{padding-inline:13px}.top{min-height:58px}.intro{padding:21px 0 15px}.workspace{grid-template-columns:1fr;grid-template-areas:"editor" "preview"}.store-fields{grid-template-columns:1fr}.button,.studio-select{min-height:42px}input:not([type="checkbox"]),textarea{font-size:16px}}
+@media(max-width:630px){.shell{padding-inline:13px}.top{min-height:58px}.intro{padding:21px 0 15px}.store-fields,.design-controls{grid-template-columns:1fr}.button,.studio-select{min-height:42px}.large-preview{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0}input:not([type="checkbox"]),textarea{font-size:16px}}
 @media(max-width:540px){.account-email,#account-bar .save-status{display:none}.online-panel{padding:13px}#sign-out,.auth-form .auth-links .button{min-height:42px}}
 @media print{body{background:white;color:#111;overflow:visible!important}.shell,.preview,.export-panel,.export-panel::backdrop{display:none!important}body[data-qr-print="ready"] .print-sheet{display:grid;justify-items:center;gap:8px;width:75mm;margin:15mm auto;padding:8mm;border:1px solid #aaa;text-align:center;overflow-wrap:anywhere}.print-sheet img{width:50mm;height:50mm}.print-sheet p{margin:0}}
 </style>
@@ -257,6 +262,7 @@ body:has(dialog[open]){overflow:hidden}
       </div>
       <div class="action-row" id="editor-actions">
         <button type="button" class="button" id="new-menu">빈 메뉴판으로 시작</button>
+        <button type="button" class="button" id="open-preview" aria-haspopup="dialog" aria-controls="large-preview">미리보기</button>
         <button type="button" class="button primary" id="open-export" aria-haspopup="dialog" aria-controls="export-panel">내보내기</button>
       </div>
     </div>
@@ -320,6 +326,8 @@ body:has(dialog[open]){overflow:hidden}
             <button type="button" class="button" id="add-item">+ 메뉴 추가</button>
           </div>
         </div>
+        <div class="menu-filters" id="menu-filters" role="group" aria-label="편집할 메뉴 분류"></div>
+        <p class="preview-warning" id="preview-warning" role="status" hidden></p>
         <div class="menu-edit">
           <ul class="menu-list" id="item-list" aria-label="편집할 메뉴"></ul>
           <p id="empty-editor" class="empty-editor" hidden>메뉴를 추가해 이름과 가격을 입력하세요.</p>
@@ -360,10 +368,13 @@ body:has(dialog[open]){overflow:hidden}
         </div>
       </section>
       <section class="preview" aria-labelledby="preview-title">
-        <div class="preview-head"><h2 id="preview-title">손님 화면</h2><button type="button" class="button" id="open-preview" aria-haspopup="dialog" aria-controls="large-preview">크게 보기</button></div>
+        <div class="preview-head">
+          <h2 id="preview-title">메뉴판 디자인</h2>
+          <button type="button" class="button" id="design-preview" aria-haspopup="dialog" aria-controls="large-preview">미리보기</button>
+        </div>
         <div class="design-controls">
           <fieldset>
-            <legend>메뉴판 디자인</legend>
+            <legend>레이아웃</legend>
             <div class="design-choices">
               <label class="design-choice"><input type="radio" name="menu-layout" value="list" checked><span>목록형</span></label>
               <label class="design-choice"><input type="radio" name="menu-layout" value="photo"><span>사진형</span></label>
@@ -389,8 +400,6 @@ body:has(dialog[open]){overflow:hidden}
             <p class="note" id="design-status" role="status">저장한 디자인으로 HTML을 내려받을 수 있어요.</p>
           </div>
         </div>
-        <p class="preview-warning" id="preview-warning" role="status" hidden></p>
-        <div id="preview-content" role="region" aria-label="실시간 메뉴판" tabindex="0"></div>
       </section>
     </div>
   </main>
@@ -420,6 +429,7 @@ body:has(dialog[open]){overflow:hidden}
     <h2 id="large-preview-title">손님 화면 미리보기</h2>
     <button type="button" class="button" id="close-preview" autofocus>닫기</button>
   </header>
+  <p class="preview-warning" id="dialog-preview-warning" role="status" hidden></p>
   <div id="large-preview-content" role="region" aria-label="메뉴판 미리보기" tabindex="0"></div>
 </dialog>
 <dialog class="export-panel" id="export-panel" aria-labelledby="export-title">
@@ -3694,6 +3704,7 @@ var qrcode = function() {
   // END DEMO MENU
   let state = structuredClone(demo ? demoMenu : sample);
   let selectedId = state.items[0].id;
+  let categoryFilter = null;
   let qrPng = "";
   let loadError = false;
   let logoRequest = 0;
@@ -3850,23 +3861,19 @@ var qrcode = function() {
   const guestTabScript = "(" + mountGuestTabs.toString() + ")(document);";
   // END GUEST RENDERER
 
-  function showTable(container, value) {
-    const label = container.querySelector("#guest-table");
-    label.hidden = !value;
-    label.textContent = value ? "테이블 " + value : "";
-  }
-
   function renderPreview(reset = false) {
-    const selected = reset ? null : $("preview-content").querySelector('[role="tab"][aria-selected="true"]')?.dataset.category;
-    $("preview-content").innerHTML = guestMenu(state, designDraft, "", "", selected);
-    showTable($("preview-content"), $("table-code").value.trim());
+    if (!$("large-preview").open) return;
+    const selected = reset ? null : $("large-preview-content").querySelector('[role="tab"][aria-selected="true"]')?.dataset.category;
+    const table = $("table-code").value.trim();
+    $("large-preview-content").innerHTML = guestMenu(state, designDraft, table, "large-", selected);
   }
 
-  $("open-preview").addEventListener("click", () => {
-    const table = $("table-code").value.trim();
-    $("large-preview-content").innerHTML = guestMenu(state, designDraft, table, "large-");
-    $("large-preview").showModal();
-  });
+  for (const id of ["open-preview", "design-preview"]) {
+    $(id).addEventListener("click", () => {
+      $("large-preview").showModal();
+      renderPreview(true);
+    });
+  }
   $("close-preview").addEventListener("click", () => $("large-preview").close());
   $("large-preview").addEventListener("close", (event) => {
     if (!event.currentTarget.open) $("large-preview-content").replaceChildren();
@@ -3911,9 +3918,33 @@ var qrcode = function() {
     category.value = item.category.trim();
   }
 
+  function filteredItems() {
+    if (categoryFilter === null) return state.items;
+    return state.items.filter((item) => (item.category.trim() || "기타") === categoryFilter);
+  }
+
+  function renderFilters() {
+    const options = [null, ...menuCategories(state)];
+    $("menu-filters").replaceChildren(...options.map((name) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "button";
+      button.setAttribute("aria-pressed", String(categoryFilter === name));
+      button.textContent = name ?? "전체";
+      if (name !== null) button.dataset.category = name;
+      const count = document.createElement("span");
+      count.className = "menu-filter-count";
+      count.setAttribute("aria-hidden", "true");
+      count.textContent = name === null ? state.items.length
+        : state.items.filter((item) => (item.category.trim() || "기타") === name).length;
+      button.append(count);
+      return button;
+    }));
+  }
+
   function renderList() {
-    let incomplete = 0;
-    $("item-list").replaceChildren(...state.items.map((item) => {
+    renderFilters();
+    $("item-list").replaceChildren(...filteredItems().map((item) => {
       const row = document.createElement("li");
       const button = document.createElement("button");
       const title = document.createElement("strong");
@@ -3926,7 +3957,6 @@ var qrcode = function() {
       detail.textContent = item.sold ? "품절" : item.category.trim() || "분류 미지정";
       button.append(title, detail);
       if (needsMenuInput(item)) {
-        incomplete++;
         button.dataset.invalid = "true";
         const issue = document.createElement("span");
         issue.className = "menu-issue";
@@ -3938,8 +3968,12 @@ var qrcode = function() {
       row.append(button);
       return row;
     }));
+    const incomplete = state.items.filter(needsMenuInput).length;
     const warning = incomplete ? `입력 확인이 필요한 메뉴 ${incomplete}개가 미리보기에서 빠졌어요.` : "";
-    if ($("preview-warning").textContent !== warning) showIssue("preview-warning", warning);
+    if ($("preview-warning").textContent !== warning) {
+      showIssue("preview-warning", warning);
+      showIssue("dialog-preview-warning", warning);
+    }
   }
 
   function revealSelectedItem() {
@@ -4009,6 +4043,9 @@ var qrcode = function() {
     const item = selectedItem();
     $("item-form").hidden = !item;
     $("empty-editor").hidden = Boolean(item);
+    $("empty-editor").textContent = categoryFilter === null
+      ? "메뉴를 추가해 이름과 가격을 입력하세요."
+      : categoryFilter + " 분류에 메뉴가 없어요. 메뉴 추가를 눌러 등록하세요.";
     $("item-photo").value = "";
     showIssue("photo-status", "");
     for (const [id, key] of Object.entries(itemFields)) $(id).value = item?.[key] ?? "";
@@ -4036,6 +4073,7 @@ var qrcode = function() {
     state.categories = menuCategories(state);
     designDraft = { ...state.design };
     selectedId = state.items[0]?.id;
+    categoryFilter = null;
     logoRequest++;
     $("category-dialog").close();
     $("category-order-dialog").close();
@@ -4049,7 +4087,6 @@ var qrcode = function() {
     renderDesignControls();
     renderPreview(true);
     $("item-list").scrollTop = 0;
-    $("preview-content").scrollTop = 0;
     clearExportFeedback();
   }
 
@@ -4094,6 +4131,17 @@ var qrcode = function() {
       save();
     });
   }
+  $("menu-filters").addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    categoryFilter = button.dataset.category ?? null;
+    const items = filteredItems();
+    if (!items.some((item) => item.id === selectedId)) selectedId = items[0]?.id;
+    renderList();
+    renderForm();
+    $("item-list").scrollTop = 0;
+    $("menu-filters").querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+  });
   $("item-list").addEventListener("click", (event) => {
     const button = event.target.closest("button[data-id]");
     if (!button) return;
@@ -4108,7 +4156,7 @@ var qrcode = function() {
     selectedId = typeof crypto.randomUUID === "function"
       ? crypto.randomUUID()
       : Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-");
-    state.items.push({ id: selectedId, name: "", category: "", price: "", description: "", sold: false, photo: "" });
+    state.items.push({ id: selectedId, name: "", category: categoryFilter ?? "", price: "", description: "", sold: false, photo: "" });
     renderForm();
     update();
     revealSelectedItem();
@@ -4125,6 +4173,7 @@ var qrcode = function() {
       return;
     }
     item.category = select.value;
+    if (categoryFilter !== null) categoryFilter = item.category.trim() || "기타";
     update();
   });
   $("cancel-category").addEventListener("click", () => $("category-dialog").close());
@@ -4168,6 +4217,7 @@ var qrcode = function() {
     const destination = index + Number(button.dataset.direction);
     [categories[index], categories[destination]] = [categories[destination], categories[index]];
     state.categories = categories;
+    renderFilters();
     if (selectedItem()) renderCategories(selectedItem());
     renderPreview(true);
     clearExportFeedback();
@@ -4190,6 +4240,7 @@ var qrcode = function() {
     const item = selectedItem();
     if (!state.categories.includes(name)) state.categories.push(name);
     item.category = name;
+    if (categoryFilter !== null) categoryFilter = name;
     renderCategories(item);
     $("category-dialog").close();
     update();
@@ -4228,9 +4279,10 @@ var qrcode = function() {
   $("delete-item").addEventListener("click", () => {
     const item = selectedItem();
     if (!window.confirm((item.name.trim() || "새 메뉴") + " 메뉴를 삭제할까요?")) return;
-    const index = state.items.indexOf(item);
-    state.items.splice(index, 1);
-    selectedId = state.items[Math.min(index, state.items.length - 1)]?.id;
+    const index = filteredItems().indexOf(item);
+    state.items.splice(state.items.indexOf(item), 1);
+    const remaining = filteredItems();
+    selectedId = remaining[Math.min(index, remaining.length - 1)]?.id;
     renderForm();
     update();
     revealSelectedItem();
@@ -4355,6 +4407,7 @@ var qrcode = function() {
   function selectIncompleteItem(index) {
     const item = state.items[index];
     selectedId = item.id;
+    if (categoryFilter !== null) categoryFilter = item.category.trim() || "기타";
     renderList();
     renderForm();
     revealSelectedItem();
@@ -4410,7 +4463,7 @@ var qrcode = function() {
   $("menu-url").addEventListener("input", clearQr);
   $("table-code").addEventListener("input", () => {
     clearQr();
-    showTable($("preview-content"), $("table-code").value.trim());
+    renderPreview();
   });
 
   $("qr-form").addEventListener("submit", (event) => {
